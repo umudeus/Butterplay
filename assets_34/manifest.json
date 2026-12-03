@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T21:52:23.708471+00:00",
+  "updatedAt": "2026-12-03T21:33:54.777853+00:00",
   "assets": [
     {
       "id": "proto_avrupa_01_ev_v1",
@@ -8800,12 +8800,13 @@
         {
           "x": 7,
           "y": 76,
-          "w": 21,
+          "w": 25,
           "h": 11,
           "f": 2,
           "r": 0,
           "mx": [
-            9
+            9,
+            21
           ],
           "my": []
         },
@@ -8815,7 +8816,7 @@
           "w": 8,
           "h": 14,
           "f": 2,
-          "r": 1,
+          "r": 0,
           "mx": [],
           "my": [
             7
@@ -8827,7 +8828,7 @@
           "w": 10,
           "h": 11,
           "f": 2,
-          "r": 2,
+          "r": 1,
           "mx": [],
           "my": []
         },
@@ -8837,7 +8838,7 @@
           "w": 9,
           "h": 11,
           "f": 2,
-          "r": 2,
+          "r": 1,
           "mx": [],
           "my": []
         }
@@ -14056,16 +14057,16 @@
           "my": []
         },
         {
-          "x": 6,
+          "x": 5,
           "y": 48,
-          "w": 15,
+          "w": 16,
           "h": 13,
           "f": 1,
           "r": 0,
           "mx": [
-            3,
-            7,
-            11
+            4,
+            8,
+            12
           ],
           "my": []
         },
@@ -32356,6 +32357,762 @@
       "w": 78,
       "h": 74,
       "windows": []
+    },
+    {
+      "id": "tr_akd_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "tr_akd",
+      "parcels": 2,
+      "file": "faz1_binalar/tr_akd/tr_akd_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        114
+      ],
+      "h": 21412
+    },
+    {
+      "id": "avrupa_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "avrupa",
+      "parcels": 2,
+      "file": "faz1_binalar/avrupa/avrupa_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        114
+      ],
+      "h": 21662
+    },
+    {
+      "id": "k_amer_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "k_amer",
+      "parcels": 2,
+      "file": "faz1_binalar/k_amer/k_amer_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        107
+      ],
+      "h": 18582
+    },
+    {
+      "id": "d_asya_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "d_asya",
+      "parcels": 2,
+      "file": "faz1_binalar/d_asya/d_asya_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        101
+      ],
+      "h": 15066
+    },
+    {
+      "id": "g_asya_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "g_asya",
+      "parcels": 2,
+      "file": "faz1_binalar/g_asya/g_asya_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        110
+      ],
+      "h": 20858
+    },
+    {
+      "id": "o_dogu_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "o_dogu",
+      "parcels": 2,
+      "file": "faz1_binalar/o_dogu/o_dogu_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        131
+      ],
+      "h": 19640
+    },
+    {
+      "id": "latin_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "latin",
+      "parcels": 2,
+      "file": "faz1_binalar/latin/latin_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        122
+      ],
+      "h": 24966
+    },
+    {
+      "id": "afrika_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "afrika",
+      "parcels": 2,
+      "file": "faz1_binalar/afrika/afrika_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        123
+      ],
+      "h": 16814
+    },
+    {
+      "id": "ada_49_kutup_ussu_v1",
+      "item_id": "49_kutup_ussu",
+      "label": "Araştırma Üssü",
+      "culture": "ada",
+      "parcels": 2,
+      "file": "faz1_binalar/ada/ada_49_kutup_ussu_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        123
+      ],
+      "h": 22206
+    },
+    {
+      "id": "tr_akd_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "tr_akd",
+      "parcels": 1,
+      "file": "faz1_binalar/tr_akd/tr_akd_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        93
+      ],
+      "h": 11264
+    },
+    {
+      "id": "avrupa_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "avrupa",
+      "parcels": 1,
+      "file": "faz1_binalar/avrupa/avrupa_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        93
+      ],
+      "h": 11386
+    },
+    {
+      "id": "k_amer_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "k_amer",
+      "parcels": 1,
+      "file": "faz1_binalar/k_amer/k_amer_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        93
+      ],
+      "h": 10622
+    },
+    {
+      "id": "d_asya_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "d_asya",
+      "parcels": 1,
+      "file": "faz1_binalar/d_asya/d_asya_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        95
+      ],
+      "h": 10754
+    },
+    {
+      "id": "g_asya_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "g_asya",
+      "parcels": 1,
+      "file": "faz1_binalar/g_asya/g_asya_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        94
+      ],
+      "h": 10522
+    },
+    {
+      "id": "o_dogu_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "o_dogu",
+      "parcels": 1,
+      "file": "faz1_binalar/o_dogu/o_dogu_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        94
+      ],
+      "h": 10228
+    },
+    {
+      "id": "latin_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "latin",
+      "parcels": 1,
+      "file": "faz1_binalar/latin/latin_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        96
+      ],
+      "h": 10190
+    },
+    {
+      "id": "afrika_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "afrika",
+      "parcels": 1,
+      "file": "faz1_binalar/afrika/afrika_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        96
+      ],
+      "h": 11556
+    },
+    {
+      "id": "ada_50_helikopter_pisti_v1",
+      "item_id": "50_helikopter_pisti",
+      "label": "Helikopter Pisti",
+      "culture": "ada",
+      "parcels": 1,
+      "file": "faz1_binalar/ada/ada_50_helikopter_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        89
+      ],
+      "h": 11296
+    },
+    {
+      "id": "tr_akd_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "tr_akd",
+      "parcels": 2,
+      "file": "faz1_binalar/tr_akd/tr_akd_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        96
+      ],
+      "h": 15088
+    },
+    {
+      "id": "avrupa_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "avrupa",
+      "parcels": 2,
+      "file": "faz1_binalar/avrupa/avrupa_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        96
+      ],
+      "h": 15412
+    },
+    {
+      "id": "k_amer_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "k_amer",
+      "parcels": 2,
+      "file": "faz1_binalar/k_amer/k_amer_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        97
+      ],
+      "h": 17454
+    },
+    {
+      "id": "d_asya_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "d_asya",
+      "parcels": 2,
+      "file": "faz1_binalar/d_asya/d_asya_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        96
+      ],
+      "h": 13114
+    },
+    {
+      "id": "g_asya_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "g_asya",
+      "parcels": 2,
+      "file": "faz1_binalar/g_asya/g_asya_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        97
+      ],
+      "h": 15800
+    },
+    {
+      "id": "o_dogu_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "o_dogu",
+      "parcels": 2,
+      "file": "faz1_binalar/o_dogu/o_dogu_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        98
+      ],
+      "h": 16036
+    },
+    {
+      "id": "latin_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "latin",
+      "parcels": 2,
+      "file": "faz1_binalar/latin/latin_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        97
+      ],
+      "h": 15956
+    },
+    {
+      "id": "afrika_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "afrika",
+      "parcels": 2,
+      "file": "faz1_binalar/afrika/afrika_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        93
+      ],
+      "h": 17682
+    },
+    {
+      "id": "ada_51_ucus_pisti_v1",
+      "item_id": "51_ucus_pisti",
+      "label": "Uçuş Pisti & Hangar",
+      "culture": "ada",
+      "parcels": 2,
+      "file": "faz1_binalar/ada/ada_51_ucus_pisti_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        100
+      ],
+      "h": 20310
+    },
+    {
+      "id": "tr_akd_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "tr_akd",
+      "parcels": 1,
+      "file": "faz1_binalar/tr_akd/tr_akd_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        99
+      ],
+      "h": 10014
+    },
+    {
+      "id": "avrupa_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "avrupa",
+      "parcels": 1,
+      "file": "faz1_binalar/avrupa/avrupa_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        95
+      ],
+      "h": 10054
+    },
+    {
+      "id": "k_amer_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "k_amer",
+      "parcels": 1,
+      "file": "faz1_binalar/k_amer/k_amer_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        93
+      ],
+      "h": 9574
+    },
+    {
+      "id": "d_asya_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "d_asya",
+      "parcels": 1,
+      "file": "faz1_binalar/d_asya/d_asya_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        94
+      ],
+      "h": 11078
+    },
+    {
+      "id": "g_asya_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "g_asya",
+      "parcels": 1,
+      "file": "faz1_binalar/g_asya/g_asya_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        117
+      ],
+      "h": 10576
+    },
+    {
+      "id": "o_dogu_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "o_dogu",
+      "parcels": 1,
+      "file": "faz1_binalar/o_dogu/o_dogu_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        100
+      ],
+      "h": 9470
+    },
+    {
+      "id": "latin_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "latin",
+      "parcels": 1,
+      "file": "faz1_binalar/latin/latin_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        84
+      ],
+      "h": 10072
+    },
+    {
+      "id": "afrika_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "afrika",
+      "parcels": 1,
+      "file": "faz1_binalar/afrika/afrika_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        99
+      ],
+      "h": 11950
+    },
+    {
+      "id": "ada_52_penguen_kolonisi_v1",
+      "item_id": "52_penguen_kolonisi",
+      "label": "Kıyı & Penguen Alanı",
+      "culture": "ada",
+      "parcels": 1,
+      "file": "faz1_binalar/ada/ada_52_penguen_kolonisi_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        104
+      ],
+      "h": 13236
+    },
+    {
+      "id": "tr_akd_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "tr_akd",
+      "parcels": 1,
+      "file": "faz1_binalar/tr_akd/tr_akd_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        98
+      ],
+      "h": 14814
+    },
+    {
+      "id": "avrupa_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "avrupa",
+      "parcels": 1,
+      "file": "faz1_binalar/avrupa/avrupa_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        103
+      ],
+      "h": 14544
+    },
+    {
+      "id": "k_amer_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "k_amer",
+      "parcels": 1,
+      "file": "faz1_binalar/k_amer/k_amer_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        100
+      ],
+      "h": 15222
+    },
+    {
+      "id": "d_asya_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "d_asya",
+      "parcels": 1,
+      "file": "faz1_binalar/d_asya/d_asya_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        98
+      ],
+      "h": 12930
+    },
+    {
+      "id": "g_asya_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "g_asya",
+      "parcels": 1,
+      "file": "faz1_binalar/g_asya/g_asya_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        112
+      ],
+      "h": 17842
+    },
+    {
+      "id": "o_dogu_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "o_dogu",
+      "parcels": 1,
+      "file": "faz1_binalar/o_dogu/o_dogu_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        106
+      ],
+      "h": 13814
+    },
+    {
+      "id": "latin_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "latin",
+      "parcels": 1,
+      "file": "faz1_binalar/latin/latin_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        101
+      ],
+      "h": 16376
+    },
+    {
+      "id": "afrika_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "afrika",
+      "parcels": 1,
+      "file": "faz1_binalar/afrika/afrika_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        102
+      ],
+      "h": 14872
+    },
+    {
+      "id": "ada_53_sinema_tiyatro_v1",
+      "item_id": "53_sinema_tiyatro",
+      "label": "Sinema & Sahne",
+      "culture": "ada",
+      "parcels": 1,
+      "file": "faz1_binalar/ada/ada_53_sinema_tiyatro_v1.webp",
+      "status": "approved",
+      "w": [
+        96,
+        110
+      ],
+      "h": 13396
+    },
+    {
+      "id": "tr_akd_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "tr_akd",
+      "parcels": 2,
+      "file": "faz1_binalar/tr_akd/tr_akd_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        71
+      ],
+      "h": 14440
+    },
+    {
+      "id": "avrupa_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "avrupa",
+      "parcels": 2,
+      "file": "faz1_binalar/avrupa/avrupa_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        71
+      ],
+      "h": 12928
+    },
+    {
+      "id": "k_amer_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "k_amer",
+      "parcels": 2,
+      "file": "faz1_binalar/k_amer/k_amer_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        73
+      ],
+      "h": 15036
+    },
+    {
+      "id": "d_asya_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "d_asya",
+      "parcels": 2,
+      "file": "faz1_binalar/d_asya/d_asya_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        74
+      ],
+      "h": 12626
+    },
+    {
+      "id": "g_asya_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "g_asya",
+      "parcels": 2,
+      "file": "faz1_binalar/g_asya/g_asya_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        74
+      ],
+      "h": 14170
+    },
+    {
+      "id": "o_dogu_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "o_dogu",
+      "parcels": 2,
+      "file": "faz1_binalar/o_dogu/o_dogu_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        74
+      ],
+      "h": 13484
+    },
+    {
+      "id": "latin_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "latin",
+      "parcels": 2,
+      "file": "faz1_binalar/latin/latin_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        73
+      ],
+      "h": 11896
+    },
+    {
+      "id": "afrika_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "afrika",
+      "parcels": 2,
+      "file": "faz1_binalar/afrika/afrika_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        73
+      ],
+      "h": 13456
+    },
+    {
+      "id": "ada_54_karting_spor_v1",
+      "item_id": "54_karting_spor",
+      "label": "Karting & Spor Pisti",
+      "culture": "ada",
+      "parcels": 2,
+      "file": "faz1_binalar/ada/ada_54_karting_spor_v1.webp",
+      "status": "approved",
+      "w": [
+        162,
+        73
+      ],
+      "h": 17242
     }
   ],
   "architecture_standard": {
