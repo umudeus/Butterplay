@@ -1,0 +1,27 @@
+{
+  "name": "Butterfly Effect 2 — Yaşam & Kader Simülasyonu",
+  "short_name": "Butterfly Effect",
+  "description": "16-bit 40° 3/4 top-down küresel yaşam, kader ve şehir simülasyonu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "lang": "tr",
+  "categories": ["games", "simulation"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

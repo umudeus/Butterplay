@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butterfly Effect 2 — Mini-Oyun Stüdyo Laboratuvarı (Dalga 1)</title>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.__bfe_main_css_slot__{content:"bfe"}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-bottom-0\.5{bottom:-.125rem}.-bottom-1{bottom:-.25rem}.-left-1{left:-.25rem}.-right-0\.5{right:-.125rem}.-right-1{right:-.25rem}.-top-0\.5{top:-.125rem}.-top-1{top:-.25rem}.bottom-0{bottom:0}.bottom-1{bottom:.25rem}.bottom-1\.5{bottom:.375rem}.bottom-2\.5{bottom:.625rem}.bottom-\[96px\]{bottom:96px}.left-0{left:0}.left-1\.5{left:.375rem}.left-1\/2{left:50%}.left-2{left:.5rem}.left-2\.5{left:.625rem}.left-3{left:.75rem}.left-6{left:1.5rem}.left-9{left:2.25rem}.left-\[66\%\]{left:66%}.right-0{right:0}.right-1\.5{right:.375rem}.right-2{right:.5rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.right-4{right:1rem}.right-5{right:1.25rem}.right-6{right:1.5rem}.right-9{right:2.25rem}.top-0{top:0}.top-1\.5{top:.375rem}.top-1\/2{top:50%}.top-2\.5{top:.625rem}.top-20{top:5rem}.top-3{top:.75rem}.top-4{top:1rem}.top-\[17px\]{top:17px}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[90\]{z-index:90}.col-span-2{grid-column:span 2/span 2}.mx-4{margin-left:1rem;margin-right:1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:.125rem;margin-bottom:.125rem}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-3\.5{margin-bottom:.875rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.\!h-\[33px\]{height:33px!important}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-24{height:6rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[1\.5px\]{height:1.5px}.h-\[100dvh\]{height:100dvh}.h-\[2px\]{height:2px}.h-\[3px\]{height:3px}.h-\[42px\]{height:42px}.h-\[44px\]{height:44px}.h-\[48px\]{height:48px}.h-\[50px\]{height:50px}.h-\[54px\]{height:54px}.h-full{height:100%}.max-h-56{max-height:14rem}.max-h-60{max-height:15rem}.max-h-\[100dvh\]{max-height:100dvh}.max-h-\[165px\]{max-height:165px}.max-h-\[175px\]{max-height:175px}.max-h-\[260px\]{max-height:260px}.max-h-\[340px\]{max-height:340px}.max-h-\[380px\]{max-height:380px}.max-h-\[420px\]{max-height:420px}.max-h-\[430px\]{max-height:430px}.max-h-\[52vh\]{max-height:52vh}.max-h-\[55vh\]{max-height:55vh}.max-h-\[85vh\]{max-height:85vh}.max-h-\[86vh\]{max-height:86vh}.max-h-\[88vh\]{max-height:88vh}.min-h-0{min-height:0}.min-h-\[20px\]{min-height:20px}.min-h-screen{min-height:100vh}.\!w-\[38px\]{width:38px!important}.w-0\.5{width:.125rem}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-3\.5{width:.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[108px\]{width:108px}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[28px\]{min-width:28px}.min-w-\[44px\]{min-width:44px}.min-w-\[54px\]{min-width:54px}.max-w-7xl{max-width:80rem}.max-w-\[165px\]{max-width:165px}.max-w-\[360px\]{max-width:360px}.max-w-\[390px\]{max-width:390px}.max-w-\[440px\]{max-width:440px}.max-w-\[84vw\]{max-width:84vw}.max-w-\[94vw\]{max-width:94vw}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.origin-left{transform-origin:left}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.-rotate-90{--tw-rotate:-90deg}.-rotate-90,.scale-105{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.scale-110,.scale-\[0\.84\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-\[0\.84\]{--tw-scale-x:0.84;--tw-scale-y:0.84}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-normal{white-space:normal}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-\[1\.5px\]{border-width:1.5px}.border-x-2{border-left-width:2px;border-right-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.\!border-amber-300{--tw-border-opacity:1!important;border-color:rgb(252 211 77/var(--tw-border-opacity,1))!important}.border-\[\#1f120b\]{--tw-border-opacity:1;border-color:rgb(31 18 11/var(--tw-border-opacity,1))}.border-\[\#2c1a0e\]{--tw-border-opacity:1;border-color:rgb(44 26 14/var(--tw-border-opacity,1))}.border-\[\#38bdf8\]{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-\[\#3b2314\]{--tw-border-opacity:1;border-color:rgb(59 35 20/var(--tw-border-opacity,1))}.border-\[\#5c3d24\]{--tw-border-opacity:1;border-color:rgb(92 61 36/var(--tw-border-opacity,1))}.border-\[\#5c4825\]{--tw-border-opacity:1;border-color:rgb(92 72 37/var(--tw-border-opacity,1))}.border-\[\#6e5022\]{--tw-border-opacity:1;border-color:rgb(110 80 34/var(--tw-border-opacity,1))}.border-\[\#7c5c26\]{--tw-border-opacity:1;border-color:rgb(124 92 38/var(--tw-border-opacity,1))}.border-\[\#7c5c26\]\/50{border-color:rgba(124,92,38,.5)}.border-\[\#7c5c26\]\/65{border-color:rgba(124,92,38,.65)}.border-\[\#7c5c26\]\/70{border-color:rgba(124,92,38,.7)}.border-\[\#8c6747\]{--tw-border-opacity:1;border-color:rgb(140 103 71/var(--tw-border-opacity,1))}.border-\[\#8c682b\]\/35{border-color:rgba(140,104,43,.35)}.border-\[\#9a7432\]{--tw-border-opacity:1;border-color:rgb(154 116 50/var(--tw-border-opacity,1))}.border-\[\#a16207\]{--tw-border-opacity:1;border-color:rgb(161 98 7/var(--tw-border-opacity,1))}.border-\[\#a98456\]{--tw-border-opacity:1;border-color:rgb(169 132 86/var(--tw-border-opacity,1))}.border-\[\#b45309\]{--tw-border-opacity:1;border-color:rgb(180 83 9/var(--tw-border-opacity,1))}.border-\[\#b5976d\]{--tw-border-opacity:1;border-color:rgb(181 151 109/var(--tw-border-opacity,1))}.border-\[\#b79468\]{--tw-border-opacity:1;border-color:rgb(183 148 104/var(--tw-border-opacity,1))}.border-\[\#b89242\]\/70{border-color:rgba(184,146,66,.7)}.border-\[\#c69c53\]{--tw-border-opacity:1;border-color:rgb(198 156 83/var(--tw-border-opacity,1))}.border-\[\#c9a04e\]{--tw-border-opacity:1;border-color:rgb(201 160 78/var(--tw-border-opacity,1))}.border-\[\#c9a04e\]\/85{border-color:rgba(201,160,78,.85)}.border-\[\#c9ab7a\]{--tw-border-opacity:1;border-color:rgb(201 171 122/var(--tw-border-opacity,1))}.border-\[\#c9b087\]{--tw-border-opacity:1;border-color:rgb(201 176 135/var(--tw-border-opacity,1))}.border-\[\#cbb082\]{--tw-border-opacity:1;border-color:rgb(203 176 130/var(--tw-border-opacity,1))}.border-\[\#d4a346\]{--tw-border-opacity:1;border-color:rgb(212 163 70/var(--tw-border-opacity,1))}.border-\[\#d4a359\]{--tw-border-opacity:1;border-color:rgb(212 163 89/var(--tw-border-opacity,1))}.border-\[\#d7a94e\]{--tw-border-opacity:1;border-color:rgb(215 169 78/var(--tw-border-opacity,1))}.border-\[\#dcc7a1\]{--tw-border-opacity:1;border-color:rgb(220 199 161/var(--tw-border-opacity,1))}.border-\[\#e2b65a\]{--tw-border-opacity:1;border-color:rgb(226 182 90/var(--tw-border-opacity,1))}.border-\[\#f3cf7a\]{--tw-border-opacity:1;border-color:rgb(243 207 122/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/70{border-color:hsla(48,97%,77%,.7)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-amber-400\/40{border-color:rgba(251,191,36,.4)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/20{border-color:rgba(245,158,11,.2)}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6/var(--tw-border-opacity,1))}.border-cyan-200{--tw-border-opacity:1;border-color:rgb(165 243 252/var(--tw-border-opacity,1))}.border-cyan-300\/60{border-color:rgba(103,232,249,.6)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-emerald-400\/70{border-color:rgba(52,211,153,.7)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-emerald-600\/50{border-color:rgba(5,150,105,.5)}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87/var(--tw-border-opacity,1))}.border-emerald-900{--tw-border-opacity:1;border-color:rgb(6 78 59/var(--tw-border-opacity,1))}.border-fuchsia-200{--tw-border-opacity:1;border-color:rgb(245 208 254/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-indigo-900{--tw-border-opacity:1;border-color:rgb(49 46 129/var(--tw-border-opacity,1))}.border-indigo-950{--tw-border-opacity:1;border-color:rgb(30 27 75/var(--tw-border-opacity,1))}.border-indigo-950\/15{border-color:rgba(30,27,75,.15)}.border-indigo-950\/20{border-color:rgba(30,27,75,.2)}.border-pink-200{--tw-border-opacity:1;border-color:rgb(251 207 232/var(--tw-border-opacity,1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-400{--tw-border-opacity:1;border-color:rgb(251 113 133/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-800{--tw-border-opacity:1;border-color:rgb(159 18 57/var(--tw-border-opacity,1))}.border-rose-900{--tw-border-opacity:1;border-color:rgb(136 19 55/var(--tw-border-opacity,1))}.border-rose-900\/30{border-color:rgba(136,19,55,.3)}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-sky-400\/25{border-color:rgba(56,189,248,.25)}.border-sky-400\/50{border-color:rgba(56,189,248,.5)}.border-sky-600{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/70{border-color:rgba(226,232,240,.7)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-300\/15{border-color:rgba(203,213,225,.15)}.border-slate-300\/20{border-color:rgba(203,213,225,.2)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-slate-800\/80{border-color:rgba(30,41,59,.8)}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-violet-200\/80{border-color:rgba(221,214,254,.8)}.border-violet-300{--tw-border-opacity:1;border-color:rgb(196 181 253/var(--tw-border-opacity,1))}.border-violet-300\/60{border-color:rgba(196,181,253,.6)}.border-violet-400{--tw-border-opacity:1;border-color:rgb(167 139 250/var(--tw-border-opacity,1))}.border-violet-500{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.border-violet-500\/30{border-color:rgba(139,92,246,.3)}.border-violet-600{--tw-border-opacity:1;border-color:rgb(124 58 237/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.\!bg-amber-950\/45{background-color:rgba(69,26,3,.45)!important}.\!bg-rose-500{--tw-bg-opacity:1!important;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))!important}.\!bg-violet-600\/90{background-color:rgba(124,58,237,.9)!important}.\!bg-violet-700{--tw-bg-opacity:1!important;background-color:rgb(109 40 217/var(--tw-bg-opacity,1))!important}.bg-\[\#060a14\]{--tw-bg-opacity:1;background-color:rgb(6 10 20/var(--tw-bg-opacity,1))}.bg-\[\#060a14\]\/65{background-color:rgba(6,10,20,.65)}.bg-\[\#060a14\]\/70{background-color:rgba(6,10,20,.7)}.bg-\[\#070c18\]{--tw-bg-opacity:1;background-color:rgb(7 12 24/var(--tw-bg-opacity,1))}.bg-\[\#070c18\]\/80{background-color:rgba(7,12,24,.8)}.bg-\[\#070c18\]\/85{background-color:rgba(7,12,24,.85)}.bg-\[\#070c18\]\/90{background-color:rgba(7,12,24,.9)}.bg-\[\#090e1c\]\/80{background-color:rgba(9,14,28,.8)}.bg-\[\#0b1222\]{--tw-bg-opacity:1;background-color:rgb(11 18 34/var(--tw-bg-opacity,1))}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-\[\#141a24\]{--tw-bg-opacity:1;background-color:rgb(20 26 36/var(--tw-bg-opacity,1))}.bg-\[\#141c30\]{--tw-bg-opacity:1;background-color:rgb(20 28 48/var(--tw-bg-opacity,1))}.bg-\[\#181411\]{--tw-bg-opacity:1;background-color:rgb(24 20 17/var(--tw-bg-opacity,1))}.bg-\[\#1d2b4c\]{--tw-bg-opacity:1;background-color:rgb(29 43 76/var(--tw-bg-opacity,1))}.bg-\[\#1e1b2e\]{--tw-bg-opacity:1;background-color:rgb(30 27 46/var(--tw-bg-opacity,1))}.bg-\[\#1f2d4d\]{--tw-bg-opacity:1;background-color:rgb(31 45 77/var(--tw-bg-opacity,1))}.bg-\[\#2a1c12\]{--tw-bg-opacity:1;background-color:rgb(42 28 18/var(--tw-bg-opacity,1))}.bg-\[\#2a2214\]{--tw-bg-opacity:1;background-color:rgb(42 34 20/var(--tw-bg-opacity,1))}.bg-\[\#2c1a0e\]{--tw-bg-opacity:1;background-color:rgb(44 26 14/var(--tw-bg-opacity,1))}.bg-\[\#3b2314\]{--tw-bg-opacity:1;background-color:rgb(59 35 20/var(--tw-bg-opacity,1))}.bg-\[\#3c301c\]{--tw-bg-opacity:1;background-color:rgb(60 48 28/var(--tw-bg-opacity,1))}.bg-\[\#3d291a\]{--tw-bg-opacity:1;background-color:rgb(61 41 26/var(--tw-bg-opacity,1))}.bg-\[\#4a321d\]{--tw-bg-opacity:1;background-color:rgb(74 50 29/var(--tw-bg-opacity,1))}.bg-\[\#4a321f\]{--tw-bg-opacity:1;background-color:rgb(74 50 31/var(--tw-bg-opacity,1))}.bg-\[\#5b21b6\]{--tw-bg-opacity:1;background-color:rgb(91 33 182/var(--tw-bg-opacity,1))}.bg-\[\#5c381e\]{--tw-bg-opacity:1;background-color:rgb(92 56 30/var(--tw-bg-opacity,1))}.bg-\[\#5c3d24\]{--tw-bg-opacity:1;background-color:rgb(92 61 36/var(--tw-bg-opacity,1))}.bg-\[\#c9a04e\]{--tw-bg-opacity:1;background-color:rgb(201 160 78/var(--tw-bg-opacity,1))}.bg-\[\#d6c4a3\]{--tw-bg-opacity:1;background-color:rgb(214 196 163/var(--tw-bg-opacity,1))}.bg-\[\#dfcca8\]{--tw-bg-opacity:1;background-color:rgb(223 204 168/var(--tw-bg-opacity,1))}.bg-\[\#e6d2ae\]{--tw-bg-opacity:1;background-color:rgb(230 210 174/var(--tw-bg-opacity,1))}.bg-\[\#e6d8be\]{--tw-bg-opacity:1;background-color:rgb(230 216 190/var(--tw-bg-opacity,1))}.bg-\[\#efe1c4\]{--tw-bg-opacity:1;background-color:rgb(239 225 196/var(--tw-bg-opacity,1))}.bg-\[\#efe1c4\]\/80{background-color:hsla(40,57%,85%,.8)}.bg-\[\#f4e4c1\]{--tw-bg-opacity:1;background-color:rgb(244 228 193/var(--tw-bg-opacity,1))}.bg-\[\#f5efe2\]{--tw-bg-opacity:1;background-color:rgb(245 239 226/var(--tw-bg-opacity,1))}.bg-\[\#f6ebd6\]{--tw-bg-opacity:1;background-color:rgb(246 235 214/var(--tw-bg-opacity,1))}.bg-\[\#fbf4e4\]{--tw-bg-opacity:1;background-color:rgb(251 244 228/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/60{background-color:rgba(255,251,235,.6)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/90{background-color:rgba(255,251,235,.9)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/25{background-color:rgba(245,158,11,.25)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.bg-amber-700\/90{background-color:rgba(180,83,9,.9)}.bg-amber-900\/45{background-color:rgba(120,53,15,.45)}.bg-amber-900\/55{background-color:rgba(120,53,15,.55)}.bg-amber-900\/60{background-color:rgba(120,53,15,.6)}.bg-black\/35{background-color:rgba(0,0,0,.35)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-cyan-50{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.bg-cyan-500\/25{background-color:rgba(6,182,212,.25)}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-cyan-800\/90{background-color:rgba(21,94,117,.9)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-200{--tw-bg-opacity:1;background-color:rgb(167 243 208/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-400\/85{background-color:rgba(52,211,153,.85)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/60{background-color:rgba(236,253,245,.6)}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-50\/80{background-color:rgba(236,253,245,.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-emerald-800\/55{background-color:rgba(6,95,70,.55)}.bg-emerald-800\/80{background-color:rgba(6,95,70,.8)}.bg-emerald-900\/50{background-color:rgba(6,78,59,.5)}.bg-emerald-900\/75{background-color:rgba(6,78,59,.75)}.bg-emerald-900\/90{background-color:rgba(6,78,59,.9)}.bg-fuchsia-50{--tw-bg-opacity:1;background-color:rgb(253 244 255/var(--tw-bg-opacity,1))}.bg-fuchsia-500{--tw-bg-opacity:1;background-color:rgb(217 70 239/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/80{background-color:rgba(238,242,255,.8)}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-indigo-950{--tw-bg-opacity:1;background-color:rgb(30 27 75/var(--tw-bg-opacity,1))}.bg-indigo-950\/30{background-color:rgba(30,27,75,.3)}.bg-indigo-950\/55{background-color:rgba(30,27,75,.55)}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248/var(--tw-bg-opacity,1))}.bg-pink-600{--tw-bg-opacity:1;background-color:rgb(219 39 119/var(--tw-bg-opacity,1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255/var(--tw-bg-opacity,1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234/var(--tw-bg-opacity,1))}.bg-purple-700{--tw-bg-opacity:1;background-color:rgb(126 34 206/var(--tw-bg-opacity,1))}.bg-red-700{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/30{background-color:rgba(244,63,94,.3)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.bg-rose-900{--tw-bg-opacity:1;background-color:rgb(136 19 55/var(--tw-bg-opacity,1))}.bg-rose-900\/60{background-color:rgba(136,19,55,.6)}.bg-rose-900\/70{background-color:rgba(136,19,55,.7)}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/90{background-color:rgba(240,249,255,.9)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.bg-sky-900\/90{background-color:rgba(12,74,110,.9)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-400\/25{background-color:rgba(148,163,184,.25)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/80{background-color:rgba(248,250,252,.8)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/55{background-color:rgba(15,23,42,.55)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/95{background-color:rgba(15,23,42,.95)}.bg-slate-950\/60{background-color:rgba(2,6,23,.6)}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-200{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-50\/70{background-color:rgba(245,243,255,.7)}.bg-violet-50\/80{background-color:rgba(245,243,255,.8)}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-violet-500\/30{background-color:rgba(139,92,246,.3)}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-violet-700{--tw-bg-opacity:1;background-color:rgb(109 40 217/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232/var(--tw-bg-opacity,1))}.bg-zinc-700{--tw-bg-opacity:1;background-color:rgb(63 63 70/var(--tw-bg-opacity,1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-\[\#2d1b4e\]{--tw-gradient-from:#2d1b4e var(--tw-gradient-from-position);--tw-gradient-to:rgba(45,27,78,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#d7a94e\]{--tw-gradient-from:#d7a94e var(--tw-gradient-from-position);--tw-gradient-to:rgba(215,169,78,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#dc2626\]{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgba(220,38,38,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-100{--tw-gradient-from:#fef3c7 var(--tw-gradient-from-position);--tw-gradient-to:hsla(48,96%,89%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-50\/70{--tw-gradient-from:rgba(255,251,235,.7) var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,251,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgba(236,253,245,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-50{--tw-gradient-from:#eef2ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(238,242,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-50\/80{--tw-gradient-from:rgba(238,242,255,.8) var(--tw-gradient-from-position);--tw-gradient-to:rgba(238,242,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgba(79,70,229,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-950{--tw-gradient-from:#1e1b4b var(--tw-gradient-from-position);--tw-gradient-to:rgba(30,27,75,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-600{--tw-gradient-from:#e11d48 var(--tw-gradient-from-position);--tw-gradient-to:rgba(225,29,72,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-950{--tw-gradient-from:#082f49 var(--tw-gradient-from-position);--tw-gradient-to:rgba(8,47,73,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-violet-50{--tw-gradient-from:#f5f3ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,243,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-violet-500{--tw-gradient-from:#8b5cf6 var(--tw-gradient-from-position);--tw-gradient-to:rgba(139,92,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-violet-600{--tw-gradient-from:#7c3aed var(--tw-gradient-from-position);--tw-gradient-to:rgba(124,58,237,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#9a7432\]{--tw-gradient-to:rgba(154,116,50,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#9a7432 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-fuchsia-500{--tw-gradient-to:rgba(217,70,239,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#d946ef var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgba(15,23,42,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#0f172a var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-violet-100{--tw-gradient-to:rgba(237,233,254,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ede9fe var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-violet-800{--tw-gradient-to:rgba(91,33,182,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#5b21b6 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-violet-950{--tw-gradient-to:rgba(46,16,101,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#2e1065 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-white{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fff var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#1f7a5a\]{--tw-gradient-to:#1f7a5a var(--tw-gradient-to-position)}.to-\[\#4c1d95\]{--tw-gradient-to:#4c1d95 var(--tw-gradient-to-position)}.to-\[\#7f1d1d\]{--tw-gradient-to:#7f1d1d var(--tw-gradient-to-position)}.to-amber-400{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.to-amber-50\/60{--tw-gradient-to:rgba(255,251,235,.6) var(--tw-gradient-to-position)}.to-amber-50\/70{--tw-gradient-to:rgba(255,251,235,.7) var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-fuchsia-100{--tw-gradient-to:#fae8ff var(--tw-gradient-to-position)}.to-fuchsia-500{--tw-gradient-to:#d946ef var(--tw-gradient-to-position)}.to-fuchsia-600{--tw-gradient-to:#c026d3 var(--tw-gradient-to-position)}.to-fuchsia-950{--tw-gradient-to:#4a044e var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-indigo-950{--tw-gradient-to:#1e1b4b var(--tw-gradient-to-position)}.to-rose-700{--tw-gradient-to:#be123c var(--tw-gradient-to-position)}.to-slate-50{--tw-gradient-to:#f8fafc var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-violet-50{--tw-gradient-to:#f5f3ff var(--tw-gradient-to-position)}.to-violet-500{--tw-gradient-to:#8b5cf6 var(--tw-gradient-to-position)}.to-violet-950{--tw-gradient-to:#2e1065 var(--tw-gradient-to-position)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.p-0{padding:0}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.\!px-0{padding-left:0!important;padding-right:0!important}.\!px-1{padding-left:.25rem!important;padding-right:.25rem!important}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pb-\[74px\]{padding-bottom:74px}.pr-0\.5{padding-right:.125rem}.pr-1{padding-right:.25rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:ui-serif,Georgia,Cambria,Times New Roman,Times,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[12px\]{font-size:12px}.text-\[13\.5px\]{font-size:13.5px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[19px\]{font-size:19px}.text-\[20px\]{font-size:20px}.text-\[29px\]{font-size:29px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.08em\]{letter-spacing:.08em}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.\!text-white{--tw-text-opacity:1!important;color:rgb(255 255 255/var(--tw-text-opacity,1))!important}.text-\[\#059669\]{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-\[\#0f766e\]{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.text-\[\#1d4ed8\]{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-\[\#2c1a0e\]{--tw-text-opacity:1;color:rgb(44 26 14/var(--tw-text-opacity,1))}.text-\[\#3b2314\]{--tw-text-opacity:1;color:rgb(59 35 20/var(--tw-text-opacity,1))}.text-\[\#3e2514\]{--tw-text-opacity:1;color:rgb(62 37 20/var(--tw-text-opacity,1))}.text-\[\#3f2814\]{--tw-text-opacity:1;color:rgb(63 40 20/var(--tw-text-opacity,1))}.text-\[\#4338ca\]{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-\[\#475569\]{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-\[\#4a2e16\]{--tw-text-opacity:1;color:rgb(74 46 22/var(--tw-text-opacity,1))}.text-\[\#4a321d\]{--tw-text-opacity:1;color:rgb(74 50 29/var(--tw-text-opacity,1))}.text-\[\#4a321f\]{--tw-text-opacity:1;color:rgb(74 50 31/var(--tw-text-opacity,1))}.text-\[\#5b21b6\]{--tw-text-opacity:1;color:rgb(91 33 182/var(--tw-text-opacity,1))}.text-\[\#5c3d24\]{--tw-text-opacity:1;color:rgb(92 61 36/var(--tw-text-opacity,1))}.text-\[\#6b4c32\]{--tw-text-opacity:1;color:rgb(107 76 50/var(--tw-text-opacity,1))}.text-\[\#6b533b\]{--tw-text-opacity:1;color:rgb(107 83 59/var(--tw-text-opacity,1))}.text-\[\#78350f\]{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-\[\#7a5230\]{--tw-text-opacity:1;color:rgb(122 82 48/var(--tw-text-opacity,1))}.text-\[\#7c3aed\]{--tw-text-opacity:1;color:rgb(124 58 237/var(--tw-text-opacity,1))}.text-\[\#7c6248\]{--tw-text-opacity:1;color:rgb(124 98 72/var(--tw-text-opacity,1))}.text-\[\#8c6239\]{--tw-text-opacity:1;color:rgb(140 98 57/var(--tw-text-opacity,1))}.text-\[\#8c6747\]{--tw-text-opacity:1;color:rgb(140 103 71/var(--tw-text-opacity,1))}.text-\[\#8c7356\]{--tw-text-opacity:1;color:rgb(140 115 86/var(--tw-text-opacity,1))}.text-\[\#92400e\]{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-\[\#b45309\]{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-\[\#db2777\]{--tw-text-opacity:1;color:rgb(219 39 119/var(--tw-text-opacity,1))}.text-\[\#fde68a\]{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-\[\#fef3c7\]{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-\[\#fff8e7\]{--tw-text-opacity:1;color:rgb(255 248 231/var(--tw-text-opacity,1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-100\/55{color:hsla(48,96%,89%,.55)}.text-amber-100\/60{color:hsla(48,96%,89%,.6)}.text-amber-100\/65{color:hsla(48,96%,89%,.65)}.text-amber-100\/70{color:hsla(48,96%,89%,.7)}.text-amber-100\/75{color:hsla(48,96%,89%,.75)}.text-amber-100\/90{color:hsla(48,96%,89%,.9)}.text-amber-100\/95{color:hsla(48,96%,89%,.95)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-200\/45{color:hsla(48,97%,77%,.45)}.text-amber-200\/50{color:hsla(48,97%,77%,.5)}.text-amber-200\/55{color:hsla(48,97%,77%,.55)}.text-amber-200\/60{color:hsla(48,97%,77%,.6)}.text-amber-200\/70{color:hsla(48,97%,77%,.7)}.text-amber-200\/75{color:hsla(48,97%,77%,.75)}.text-amber-200\/80{color:hsla(48,97%,77%,.8)}.text-amber-200\/85{color:hsla(48,97%,77%,.85)}.text-amber-200\/90{color:hsla(48,97%,77%,.9)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-300\/80{color:rgba(252,211,77,.8)}.text-amber-300\/85{color:rgba(252,211,77,.85)}.text-amber-300\/90{color:rgba(252,211,77,.9)}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235/var(--tw-text-opacity,1))}.text-amber-50\/90{color:rgba(255,251,235,.9)}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254/var(--tw-text-opacity,1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252/var(--tw-text-opacity,1))}.text-cyan-950{--tw-text-opacity:1;color:rgb(8 51 68/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-100\/90{color:rgba(209,250,229,.9)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-fuchsia-200{--tw-text-opacity:1;color:rgb(245 208 254/var(--tw-text-opacity,1))}.text-fuchsia-300{--tw-text-opacity:1;color:rgb(240 171 252/var(--tw-text-opacity,1))}.text-fuchsia-700{--tw-text-opacity:1;color:rgb(162 28 175/var(--tw-text-opacity,1))}.text-fuchsia-900{--tw-text-opacity:1;color:rgb(112 26 117/var(--tw-text-opacity,1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255/var(--tw-text-opacity,1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129/var(--tw-text-opacity,1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75/var(--tw-text-opacity,1))}.text-pink-950{--tw-text-opacity:1;color:rgb(80 7 36/var(--tw-text-opacity,1))}.text-purple-950{--tw-text-opacity:1;color:rgb(59 7 100/var(--tw-text-opacity,1))}.text-rose-100{--tw-text-opacity:1;color:rgb(255 228 230/var(--tw-text-opacity,1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-200\/90{color:rgba(186,230,253,.9)}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-300\/80{color:rgba(203,213,225,.8)}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89/var(--tw-text-opacity,1))}.text-teal-950{--tw-text-opacity:1;color:rgb(4 47 46/var(--tw-text-opacity,1))}.text-violet-200{--tw-text-opacity:1;color:rgb(221 214 254/var(--tw-text-opacity,1))}.text-violet-300{--tw-text-opacity:1;color:rgb(196 181 253/var(--tw-text-opacity,1))}.text-violet-500{--tw-text-opacity:1;color:rgb(139 92 246/var(--tw-text-opacity,1))}.text-violet-600{--tw-text-opacity:1;color:rgb(124 58 237/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182/var(--tw-text-opacity,1))}.text-violet-900{--tw-text-opacity:1;color:rgb(76 29 149/var(--tw-text-opacity,1))}.text-violet-950{--tw-text-opacity:1;color:rgb(46 16 101/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-950{--tw-text-opacity:1;color:rgb(66 32 6/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-amber-600{accent-color:#d97706}.accent-violet-600{accent-color:#7c3aed}.opacity-25{opacity:.25}.opacity-45{opacity:.45}.opacity-55{opacity:.55}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.opacity-95{opacity:.95}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_10px_rgba\(16\2c 185\2c 129\2c 0\.28\)\]{--tw-shadow:0 0 10px rgba(16,185,129,.28);--tw-shadow-colored:0 0 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_10px_rgba\(220\2c 38\2c 38\2c 0\.55\)\]{--tw-shadow:0 0 10px rgba(220,38,38,.55);--tw-shadow-colored:0 0 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_10px_rgba\(250\2c 204\2c 21\2c 0\.25\)\]{--tw-shadow:0 0 10px rgba(250,204,21,.25);--tw-shadow-colored:0 0 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_24px_rgba\(201\2c 160\2c 78\2c 0\.28\)\]{--tw-shadow:0 0 24px rgba(201,160,78,.28);--tw-shadow-colored:0 0 24px var(--tw-shadow-color)}.shadow-\[0_0_24px_rgba\(201\2c 160\2c 78\2c 0\.28\)\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-200{--tw-ring-opacity:1;--tw-ring-color:rgb(253 230 138/var(--tw-ring-opacity,1))}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.drop-shadow-\[0_12px_22px_rgba\(0\2c 0\2c 0\2c 0\.75\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_12px_22px_rgba\(0\2c 0\2c 0\2c 0\.75\)\]{--tw-drop-shadow:drop-shadow(0 12px 22px rgba(0,0,0,.75))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-1000{transition-duration:1s}.duration-300{transition-duration:.3s}.duration-75{transition-duration:75ms}.duration-\[2600ms\]{transition-duration:2.6s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-violet-200 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.selection\:bg-violet-200 ::selection{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.selection\:bg-violet-200::-moz-selection{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.selection\:bg-violet-200::selection{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-indigo-950:hover{--tw-border-opacity:1;border-color:rgb(30 27 75/var(--tw-border-opacity,1))}.hover\:bg-\[\#e7d3ab\]:hover{--tw-bg-opacity:1;background-color:rgb(231 211 171/var(--tw-bg-opacity,1))}.hover\:bg-\[\#efe1c4\]:hover{--tw-bg-opacity:1;background-color:rgb(239 225 196/var(--tw-bg-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-black\/55:hover{background-color:rgba(0,0,0,.55)}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-fuchsia-100:hover{--tw-bg-opacity:1;background-color:rgb(250 232 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.hover\:bg-pink-100:hover{--tw-bg-opacity:1;background-color:rgb(252 231 243/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-slate-900\/80:hover{background-color:rgba(15,23,42,.8)}.hover\:bg-teal-100:hover{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.hover\:bg-violet-100:hover{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.hover\:bg-violet-200:hover{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.hover\:bg-violet-50:hover{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.hover\:bg-violet-500:hover{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.hover\:bg-violet-700:hover{--tw-bg-opacity:1;background-color:rgb(109 40 217/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:bg-white\/5:hover{background-color:hsla(0,0%,100%,.05)}.hover\:bg-yellow-100:hover{--tw-bg-opacity:1;background-color:rgb(254 249 195/var(--tw-bg-opacity,1))}.hover\:opacity-100:hover{opacity:1}.hover\:ring-2:hover{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.hover\:ring-emerald-400:hover{--tw-ring-opacity:1;--tw-ring-color:rgb(52 211 153/var(--tw-ring-opacity,1))}.hover\:brightness-\[0\.98\]:hover{--tw-brightness:brightness(0.98);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-amber-400\/50:focus{border-color:rgba(251,191,36,.5)}.focus\:border-violet-600:focus{--tw-border-opacity:1;border-color:rgb(124 58 237/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-violet-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(167 139 250/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-\[\#5c3d24\]:active{--tw-bg-opacity:1;background-color:rgb(92 61 36/var(--tw-bg-opacity,1))}.active\:bg-\[\#6b482c\]:active{--tw-bg-opacity:1;background-color:rgb(107 72 44/var(--tw-bg-opacity,1))}.active\:bg-\[\#7c5231\]:active{--tw-bg-opacity:1;background-color:rgb(124 82 49/var(--tw-bg-opacity,1))}.active\:bg-amber-500:active{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.active\:bg-emerald-600:active{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.active\:bg-sky-600:active{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:h-40{height:10rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:text-\[12px\]{font-size:12px}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-\[270px_minmax\(0\2c 1fr\)_270px\]{grid-template-columns:270px minmax(0,1fr) 270px}}</style>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b2438 0%, #0b0f1a 70%);
+      color: #f6ebd6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .lab-card {
+      background: rgba(24, 18, 12, 0.88);
+      border: 1.5px solid #c69c53;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .preset-btn {
+      background: linear-gradient(180deg, #4a321f, #2e1d10);
+      border: 1.5px solid #c69c53;
+      color: #fef3c7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      cursor: pointer;
+    }
+    .preset-btn:hover { transform: translateY(-2px); border-color: #fde047; }
+    #modal-root {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(6, 9, 18, 0.78);
+      align-items: center; justify-content: center;
+      padding: 14px;
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6">
+  <div class="max-w-3xl mx-auto space-y-5">
+    <header class="lab-card p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-black uppercase tracking-widest text-amber-300">🦋 Butterfly Effect 2 · Dalga 1 Canlı Prototip</div>
+        <h1 class="text-2xl font-black text-amber-50 mt-0.5">16-Bit Mini-Oyun Stüdyo Laboratuvarı</h1>
+        <p class="text-xs text-amber-100/80 mt-1">Aynı 5 çekirdek 16-bit motorun sadece tema/kamera/fizik değiştirerek 12 farklı oynanabilir aktiviteye nasıl dönüştüğünü doğrudan test et.</p>
+      </div>
+      <div id="lab-last-result" class="text-xs font-bold text-emerald-300 bg-black/40 border border-emerald-500/30 rounded-xl px-3 py-2 max-w-xs">
+        Henüz test edilmedi — bir mini-oyun seç!
+      </div>
+    </header>
+
+    <section class="lab-card p-4 space-y-3">
+      <h2 class="text-xs font-black uppercase tracking-wider text-amber-300">1) 🏎️ Sürüş, Biniş & Rota Motoru (Tek Çekirdek → 5 Farklı Oyun)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <button class="preset-btn" data-run="drive:karting"><div class="font-black text-sm">🏎️ Karting Pisti</div><div class="text-[11px] text-amber-200/80 mt-0.5">Asfalt drift, viraj, turbo & rakipler</div></button>
+        <button class="preset-btn" data-run="drive:horse"><div class="font-black text-sm">🐎 At Biniciliği</div><div class="text-[11px] text-amber-200/80 mt-0.5">Yan kamera, dörtnala & çit atlama</div></button>
+        <button class="preset-btn" data-run="drive:boat"><div class="font-black text-sm">⛵ Tekne & Yat Seyri</div><div class="text-[11px] text-amber-200/80 mt-0.5">Deniz akıntısı, kayalık & şamandıralar</div></button>
+        <button class="preset-btn" data-run="drive:bike"><div class="font-black text-sm">🚲 Arazi Bisikleti</div><div class="text-[11px] text-amber-200/80 mt-0.5">Çukur kaçışı, hız & kurye parkuru</div></button>
+        <button class="preset-btn" data-run="drive:tractor"><div class="font-black text-sm">🚜 Traktörle Tarla Sürme</div><div class="text-[11px] text-amber-200/80 mt-0.5">Toprak sırası & % kaplama hedefi</div></button>
+      </div>
+    </section>
+
+    <section class="lab-card p-4 space-y-3">
+      <h2 class="text-xs font-black uppercase tracking-wider text-amber-300">2) 🔥 Kamp & Pişirme + 🔓 Skyrim Lockpick + 🗣️ Diyalog & 🎬 Yaşayan Sahne</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <button class="preset-btn" data-run="camp:campfire"><div class="font-black text-sm">🔥 Kırda Kamp Ateşi</div><div class="text-[11px] text-amber-200/80 mt-0.5">Kıvılcım çak, odun ekle, rüzgâra siper al</div></button>
+        <button class="preset-btn" data-run="camp:cooking"><div class="font-black text-sm">🍳 Yemek / Kamp Pişirme</div><div class="text-[11px] text-amber-200/80 mt-0.5">Malzeme sırası + altın ateş kıvamı</div></button>
+        <button class="preset-btn" data-run="lockpick:lockpick"><div class="font-black text-sm">🔓 Maymıncık (Lockpick)</div><div class="text-[11px] text-amber-200/80 mt-0.5">Skyrim tarzı gizli açı + gerilim + kırılma</div></button>
+        <button class="preset-btn" data-run="social:date"><div class="font-black text-sm">💬 Buluşma & Diyalog</div><div class="text-[11px] text-amber-200/80 mt-0.5">Ruh hali, kimya barı & samimi seçimler</div></button>
+        <button class="preset-btn" data-run="social:negotiate"><div class="font-black text-sm">🤝 Masa Başı Pazarlık</div><div class="text-[11px] text-amber-200/80 mt-0.5">Sabır göstergesi, veri & blöf taktiği</div></button>
+        <button class="preset-btn" data-run="vignette:reading"><div class="font-black text-sm">📖 Yaşayan Okuma Sahnesi</div><div class="text-[11px] text-amber-200/80 mt-0.5">Yağmurlu pencere, çevrilen sayfalar</div></button>
+        <button class="preset-btn" data-run="vignette:stargaze"><div class="font-black text-sm">🔭 Yıldız Gözlemi Sahnesi</div><div class="text-[11px] text-amber-200/80 mt-0.5">Gece göğü, kayan yıldız & teleskop</div></button>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-root" class="hidden"></div>
+
+  <script>// =========================================================================
+// BUTTERFLY EFFECT 2 — REAL 16-BIT PLAYABLE MINI-GAME ENGINES (V2 · DALGA 1)
+// 1) DriveRideSteerEngine : karting | horse | boat | bike | tractor
+// 2) CampfireCookEngine   : campfire | cooking
+// 3) LockpickEngine       : skyrim-style tension lockpicking
+// 4) SocialDialogueEngine : date | negotiate (live mood/patience & avatars)
+// 5) LivingVignetteEngine : cozy 16-bit animated scene for calm routines
+// Pure 2D Canvas (imageSmoothingEnabled = false, 0 ctx.filter, 60 FPS mobile)
+// =========================================================================
+const MiniGameEnginesV2 = (() => {
+  let _rafId = null;
+  let _cleanupFns = [];
+
+  function stopActive() {
+    if (_rafId) { cancelAnimationFrame(_rafId); _rafId = null; }
+    while (_cleanupFns.length) {
+      try { _cleanupFns.pop()(); } catch (_) {}
+    }
+  }
+
+  function _addCleanup(fn) {
+    if (typeof fn === 'function') _cleanupFns.push(fn);
+  }
+
+  function _sfx(type) {
+    if (typeof Sound === 'undefined' || !Sound) return;
+    try {
+      if (type === 'click' && Sound.click) Sound.click();
+      else if (type === 'good' && Sound.positive) Sound.positive();
+      else if (type === 'bad' && Sound.negative) Sound.negative();
+      else if (type === 'win' && Sound.milestone) Sound.milestone();
+    } catch (_) {}
+  }
+
+  function _px(ctx, x, y, w, h, col) {
+    ctx.fillStyle = col;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  function _frameHtml(badge, title, subtitle, bodyHtml) {
+    return `
+      <div class="cartoon-card unified-panel animate-pop w-full max-w-[390px] overflow-hidden" style="background:#f6ebd6;border:2px solid #8c6239;box-shadow:0 18px 42px rgba(15,10,5,0.65);">
+        <div class="unified-panel-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(180deg,#4a321f,#2f1e11);border-bottom:2px solid #c69c53;padding:10px 14px;">
+          <div class="min-w-0">
+            <div class="text-[9.5px] font-black uppercase tracking-widest text-amber-300">${badge}</div>
+            <h3 class="text-[14px] font-black text-amber-50 truncate">${title}</h3>
+          </div>
+          <button id="mgv2-abort" class="px-2.5 py-1 rounded-lg bg-black/35 border border-amber-400/40 text-[11px] font-black text-amber-200 hover:bg-black/55">✕ Çık</button>
+        </div>
+        <div class="p-3 space-y-2.5">
+          ${subtitle ? `<p class="text-[11.5px] font-semibold text-[#4a321f] leading-snug bg-[#efe1c4] border border-[#cbb082] rounded-xl px-2.5 py-1.5">${subtitle}</p>` : ''}
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // ENGINE #1: 16-BIT DRIVE / RIDE / STEER ENGINE
+  // Presets: 'karting' | 'horse' | 'boat' | 'bike' | 'tractor'
+  // =========================================================================
+  function launchDriveRideSteer(modal, opts, onDone) {
+    stopActive();
+    const preset = opts.preset || 'karting';
+    const metaMap = {
+      karting: { badge: '🏎️ KARTİNG & PİST', title: opts.title || 'Karting Pisti', sub: 'Virajlarda kaymadan rakipleri geç, hız pedlerine bas ve damalı bayrağa ulaş!', goalSec: 18, btnL: '◀ SOL', btnR: 'SAĞ ▶', actBtn: '⚡ TURBO' },
+      horse:   { badge: '🐎 AT BİNİCİLİĞİ', title: opts.title || 'Engelli Arazi Parkuru', sub: 'Atın ritmini koru, çitlerin ve derelerin önünden tam zamanında ZIPLA!', goalSec: 18, btnL: '🐢 YAVAŞ', btnR: '💨 DÖRTNALA', actBtn: '⬆️ ZIPLA' },
+      boat:    { badge: '⛵ DENİZ & TEKNE', title: opts.title || 'Açık Deniz Seyri', sub: 'Akıntıya karşı dümeni tut, kayalıklardan kaç ve şamandıra kapılarından geç!', goalSec: 18, btnL: '◀ İSKELE', btnR: 'SANCAK ▶', actBtn: '🌊 KÜREK' },
+      bike:    { badge: '🚲 ARAZİ & KURYE', title: opts.title || 'Arazi Bisikleti', sub: 'Çukurlardan ve araçlardan kaç, paketleri topla, dengeni kaybetme!', goalSec: 18, btnL: '◀ SOL', btnR: 'SAĞ ▶', actBtn: '⬆️ ZIPLAMA' },
+      tractor: { badge: '🚜 ÇİFTLİK & TARLA', title: opts.title || 'Traktörle Tarla Sürme', sub: 'Tarlada şerit şerit ilerleyerek toprağın en az %65\'ini sür!', goalSec: 20, btnL: '◀ SOL', btnR: 'SAĞ ▶', actBtn: '🌾 HIZLAN' }
+    };
+    const M = metaMap[preset] || metaMap.karting;
+    const W = 320, H = 210;
+
+    modal.innerHTML = _frameHtml(M.badge, M.title, M.sub, `
+      <div class="relative rounded-xl overflow-hidden border-2 border-[#5c3d24] bg-[#141a24]">
+        <canvas id="mgv2-canvas" width="${W}" height="${H}" style="width:100%;height:auto;display:block;image-rendering:pixelated;touch-action:none;"></canvas>
+      </div>
+      <div class="grid grid-cols-3 gap-2 pt-0.5">
+        <button id="mgv2-left" class="py-3 rounded-xl bg-[#3d291a] active:bg-[#5c3d24] border-2 border-[#c69c53] text-amber-100 font-black text-xs select-none">${M.btnL}</button>
+        <button id="mgv2-act" class="py-3 rounded-xl bg-emerald-700 active:bg-emerald-600 border-2 border-emerald-300 text-white font-black text-xs select-none">${M.actBtn}</button>
+        <button id="mgv2-right" class="py-3 rounded-xl bg-[#3d291a] active:bg-[#5c3d24] border-2 border-[#c69c53] text-amber-100 font-black text-xs select-none">${M.btnR}</button>
+      </div>
+    `);
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+
+    const canvas = document.getElementById('mgv2-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    const keys = { left: false, right: false, act: false };
+    const bindHold = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const down = (e) => { e.preventDefault(); keys[key] = true; };
+      const up = (e) => { e.preventDefault(); keys[key] = false; };
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointerleave', up);
+      el.addEventListener('pointercancel', up);
+    };
+    bindHold('mgv2-left', 'left');
+    bindHold('mgv2-right', 'right');
+    bindHold('mgv2-act', 'act');
+
+    const onKeyDown = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+      if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); keys.act = true; }
+    };
+    const onKeyUp = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+      if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.act = false;
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    _addCleanup(() => { window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp); });
+
+    const abortBtn = document.getElementById('mgv2-abort');
+    if (abortBtn) abortBtn.addEventListener('click', () => {
+      stopActive(); _sfx('click');
+      onDone({ ok: false, aborted: true, score: 0, story: `${M.title} yarıda bırakıldı.` });
+    });
+
+    // Game state per preset
+    let elapsed = 0;
+    let scroll = 0;
+    let hp = 3;
+    let score = 0;
+    let finished = false;
+    let px = preset === 'horse' ? 62 : W * 0.5;
+    let py = preset === 'horse' ? 156 : H - 40;
+    let vx = 0, vy = 0;
+    let onGround = true;
+    let boostTimer = 0;
+    let hurtFlash = 0;
+    const particles = [];
+    const objs = [];
+    let spawnT = 0;
+
+    // Tractor plow grid (10 cols x 8 rows)
+    const plowCols = 10, plowRows = 7;
+    const plowed = new Uint8Array(plowCols * plowRows);
+    let plowedCount = 0;
+    let trY = H - 36;
+    let trDirY = -1;
+
+    function addParticle(x, y, dx, dy, col, life) {
+      particles.push({ x, y, dx, dy, col, life, maxLife: life });
+    }
+
+    function finish(win) {
+      if (finished) return;
+      finished = true;
+      stopActive();
+      _sfx(win ? 'win' : 'bad');
+      const pct = preset === 'tractor' ? Math.round((plowedCount / (plowCols * plowRows)) * 100) : Math.min(100, Math.round(score));
+      const storyMap = {
+        karting: win ? `🏎️ Karting pistinde virajları ustaca döndün, ${score} puanla damalı bayrağı gördün!` : `💥 Karting pistinde bariyerlere sürttün; yine de sürüş refleksin gelişti.`,
+        horse:   win ? `🐎 Atınla uyum içinde engelleri aştın (${score} puan)! İzleyenler alkışladı.` : `🐎 Parkurda birkaç engele takıldın ama atla bağın güçlendi.`,
+        boat:    win ? `⛵ Dalgalara ve akıntıya rağmen rotanı korudun (${score} puan), limana gururla döndün!` : `🌊 Sert akıntı tekneyi savurdu, kıyıya zor yetiştin.`,
+        bike:    win ? `🚲 Arazi parkurunu düşmeden tamamladın (${score} puan), rüzgârı hissettin!` : `🚲 Çukurlara takılıp dizini sıyırdın ama yılmadın.`,
+        tractor: win ? `🚜 Tarlanın %${pct}'ini düzenli sıralarla sürdün; bereketli sezon hazır!` : `🚜 Tarlanın sadece %${pct}'i sürülebildi, yakıt erken bitti.`
+      };
+      onDone({ ok: win, score: pct, story: storyMap[preset] || storyMap.karting });
+    }
+
+    let lastTs = performance.now();
+    const _driveLoop = (ts) => {
+      const dt = Math.min(0.05, Math.max(0.008, (ts - lastTs) / 1000));
+      lastTs = ts;
+      elapsed += dt;
+      if (hurtFlash > 0) hurtFlash -= dt;
+      if (boostTimer > 0) boostTimer -= dt;
+
+      // UPDATE
+      if (preset === 'horse') {
+        const speed = (keys.right ? 148 : (keys.left ? 78 : 112)) + (boostTimer > 0 ? 35 : 0);
+        scroll += speed * dt;
+        if (keys.act && onGround) {
+          vy = -255; onGround = false; _sfx('click');
+          for (let i = 0; i < 6; i++) addParticle(px - 6, 168, -30 - Math.random() * 40, -10 - Math.random() * 25, '#a16207', 0.35);
+        }
+        vy += 640 * dt;
+        py += vy * dt;
+        if (py >= 156) { py = 156; vy = 0; onGround = true; }
+        spawnT -= dt;
+        if (spawnT <= 0) {
+          spawnT = 1.25 + Math.random() * 0.75;
+          const isBonus = Math.random() < 0.32;
+          objs.push({ x: W + 20, y: isBonus ? 124 : 158, w: isBonus ? 14 : 16, h: isBonus ? 14 : 22, kind: isBonus ? 'apple' : 'fence', hit: false });
+        }
+        for (let i = objs.length - 1; i >= 0; i--) {
+          const o = objs[i];
+          o.x -= speed * dt;
+          if (!o.hit && Math.abs(o.x - px) < 16 && Math.abs(o.y - py) < 18) {
+            o.hit = true;
+            if (o.kind === 'apple') { score += 18; _sfx('good'); objs.splice(i, 1); continue; }
+            else { hp--; hurtFlash = 0.35; _sfx('bad'); if (hp <= 0) { finish(false); return; } }
+          }
+          if (o.x < -30) { if (o.kind === 'fence' && !o.hit) score += 12; objs.splice(i, 1); }
+        }
+      } else if (preset === 'tractor') {
+        const spd = keys.act ? 112 : 76;
+        if (keys.left) px -= 125 * dt;
+        if (keys.right) px += 125 * dt;
+        trY += trDirY * spd * dt;
+        if (trY < 32) { trY = 32; trDirY = 1; }
+        if (trY > H - 24) { trY = H - 24; trDirY = -1; }
+        px = Math.max(24, Math.min(W - 24, px));
+        const col = Math.floor(((px - 16) / (W - 32)) * plowCols);
+        const row = Math.floor(((trY - 22) / (H - 36)) * plowRows);
+        if (col >= 0 && col < plowCols && row >= 0 && row < plowRows) {
+          const idx = row * plowCols + col;
+          if (!plowed[idx]) {
+            plowed[idx] = 1; plowedCount++; score = Math.round((plowedCount / (plowCols * plowRows)) * 100);
+            addParticle(px, trY + 8, (Math.random() - 0.5) * 30, 15, '#78350f', 0.35);
+          }
+        }
+        if (plowedCount >= Math.ceil(plowCols * plowRows * 0.85)) { finish(true); return; }
+      } else {
+        // Top-down steering: karting | boat | bike
+        const drift = preset === 'boat' ? 0.92 : (preset === 'karting' ? 0.86 : 0.78);
+        const accel = preset === 'karting' ? 680 : 540;
+        const current = preset === 'boat' ? Math.sin(elapsed * 1.6) * 58 : 0;
+        if (keys.left) vx -= accel * dt;
+        if (keys.right) vx += accel * dt;
+        vx = vx * drift + current * dt;
+        px += vx * dt;
+        const trackL = preset === 'boat' ? 24 : 52;
+        const trackR = preset === 'boat' ? W - 24 : W - 52;
+        if (px < trackL) { px = trackL; vx = Math.abs(vx) * 0.4; }
+        if (px > trackR) { px = trackR; vx = -Math.abs(vx) * 0.4; }
+        if (keys.act && boostTimer <= 0) { boostTimer = 0.65; _sfx('click'); }
+        const fwd = (preset === 'karting' ? 165 : (preset === 'boat' ? 115 : 138)) + (boostTimer > 0 ? 68 : 0);
+        scroll += fwd * dt;
+        if (Math.random() < 0.45) {
+          addParticle(px + (Math.random() - 0.5) * 8, py + 12, (Math.random() - 0.5) * 18, 55, preset === 'boat' ? '#bae6fd' : (boostTimer > 0 ? '#facc15' : '#94a3b8'), 0.32);
+        }
+        spawnT -= dt;
+        if (spawnT <= 0) {
+          spawnT = preset === 'karting' ? 0.62 : 0.75;
+          const isGood = Math.random() < 0.38;
+          const ox = trackL + 14 + Math.random() * (trackR - trackL - 28);
+          objs.push({ x: ox, y: -18, w: 18, h: 18, kind: isGood ? 'good' : 'bad', hit: false });
+        }
+        for (let i = objs.length - 1; i >= 0; i--) {
+          const o = objs[i];
+          o.y += (o.kind === 'bad' && preset === 'karting' ? fwd * 0.72 : fwd) * dt;
+          if (!o.hit && Math.abs(o.x - px) < 16 && Math.abs(o.y - py) < 16) {
+            o.hit = true;
+            if (o.kind === 'good') {
+              score += 16; boostTimer = 0.5; _sfx('good');
+              for (let k = 0; k < 6; k++) addParticle(o.x, o.y, (Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, '#fde047', 0.4);
+              objs.splice(i, 1); continue;
+            } else {
+              hp--; hurtFlash = 0.35; _sfx('bad');
+              for (let k = 0; k < 8; k++) addParticle(px, py, (Math.random() - 0.5) * 90, (Math.random() - 0.5) * 90, '#ef4444', 0.45);
+              objs.splice(i, 1);
+              if (hp <= 0) { finish(false); return; }
+              continue;
+            }
+          }
+          if (o.y > H + 24) { if (o.kind === 'bad') score += 4; objs.splice(i, 1); }
+        }
+      }
+
+      // Particles update
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.dx * dt; p.y += p.dy * dt; p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      if (elapsed >= M.goalSec) {
+        const win = preset === 'tractor' ? (plowedCount >= Math.ceil(plowCols * plowRows * 0.65)) : (hp > 0);
+        finish(win);
+        return;
+      }
+
+      // RENDER (16-bit crisp pixel art!)
+      ctx.clearRect(0, 0, W, H);
+      if (preset === 'horse') {
+        // Sky + sun + rolling hills + pasture
+        _px(ctx, 0, 0, W, 96, '#38bdf8');
+        _px(ctx, 0, 68, W, 28, '#7dd3fc');
+        _px(ctx, 258, 18, 22, 22, '#fde047');
+        // Parallax distant hills
+        for (let hx = -((scroll * 0.2) % 80); hx < W + 80; hx += 80) {
+          _px(ctx, hx, 76, 68, 24, '#4d7c0f');
+          _px(ctx, hx + 14, 68, 40, 12, '#65a30d');
+        }
+        // Pasture ground & track
+        _px(ctx, 0, 96, W, 114, '#3f6212');
+        _px(ctx, 0, 148, W, 38, '#a16207');
+        _px(ctx, 0, 150, W, 3, '#ca8a04');
+        // Scrolling grass tufts
+        for (let gx = -((scroll * 0.9) % 36); gx < W + 36; gx += 36) {
+          _px(ctx, gx, 118, 6, 3, '#84cc16');
+          _px(ctx, gx + 14, 192, 8, 3, '#65a30d');
+        }
+        // Obstacles (wooden jumps & apples)
+        objs.forEach(o => {
+          if (o.kind === 'fence') {
+            _px(ctx, o.x - 5, 144, 4, 24, '#78350f');
+            _px(ctx, o.x + 3, 144, 4, 24, '#78350f');
+            _px(ctx, o.x - 8, 147, 18, 4, '#f8fafc');
+            _px(ctx, o.x - 8, 155, 18, 4, '#ef4444');
+          } else {
+            _px(ctx, o.x - 5, o.y - 5, 10, 10, '#ef4444');
+            _px(ctx, o.x - 1, o.y - 8, 3, 3, '#22c55e');
+          }
+        });
+        // Pixel Horse + Rider
+        const legAnim = onGround ? Math.round(Math.sin(scroll * 0.14) * 4) : -3;
+        _px(ctx, px - 14, py - 4, 26, 12, '#92400e'); // body
+        _px(ctx, px + 8, py - 14, 10, 12, '#78350f'); // neck/head
+        _px(ctx, px + 14, py - 12, 6, 5, '#92400e'); // snout
+        _px(ctx, px - 18, py - 2, 5, 7, '#451a03'); // tail
+        _px(ctx, px - 10, py + 8, 4, 10 + legAnim, '#451a03');
+        _px(ctx, px + 6, py + 8, 4, 10 - legAnim, '#451a03');
+        // Rider
+        _px(ctx, px - 4, py - 16, 10, 12, '#1d4ed8');
+        _px(ctx, px - 2, py - 23, 7, 7, '#fde68a');
+        _px(ctx, px - 3, py - 26, 9, 4, '#1e293b'); // riding helmet
+      } else if (preset === 'tractor') {
+        _px(ctx, 0, 0, W, H, '#4d7c0f');
+        const cellW = (W - 32) / plowCols;
+        const cellH = (H - 36) / plowRows;
+        for (let r = 0; r < plowRows; r++) {
+          for (let c = 0; c < plowCols; c++) {
+            const x0 = 16 + c * cellW, y0 = 22 + r * cellH;
+            const isP = plowed[r * plowCols + c];
+            _px(ctx, x0 + 1, y0 + 1, cellW - 2, cellH - 2, isP ? '#713f12' : '#a3e635');
+            if (isP) _px(ctx, x0 + 3, y0 + 5, cellW - 6, 2, '#451a03');
+          }
+        }
+        // Pixel Tractor
+        _px(ctx, px - 12, trY - 12, 24, 24, '#dc2626');
+        _px(ctx, px - 8, trY - 8, 16, 10, '#fef08a');
+        _px(ctx, px - 15, trY - 10, 4, 20, '#1e293b');
+        _px(ctx, px + 11, trY - 10, 4, 20, '#1e293b');
+      } else {
+        // Top-down: karting | boat | bike
+        if (preset === 'boat') {
+          _px(ctx, 0, 0, W, H, '#0369a1');
+          for (let wy = (scroll % 28) - 28; wy < H + 28; wy += 28) {
+            for (let wx = 18; wx < W; wx += 48) {
+              _px(ctx, wx + Math.sin(elapsed + wy) * 6, wy, 14, 2, '#38bdf8');
+            }
+          }
+          _px(ctx, 0, 0, 18, H, '#d97706'); _px(ctx, W - 18, 0, 18, H, '#d97706');
+        } else {
+          _px(ctx, 0, 0, W, H, preset === 'karting' ? '#15803d' : '#4d7c0f');
+          _px(ctx, 44, 0, W - 88, H, preset === 'karting' ? '#334155' : '#57534e');
+          // Curbs + dashed center lines
+          for (let cy = (scroll % 24) - 24; cy < H + 24; cy += 24) {
+            const alt = Math.floor((cy - scroll) / 24) % 2 === 0;
+            _px(ctx, 44, cy, 6, 12, alt ? '#ef4444' : '#f8fafc');
+            _px(ctx, W - 50, cy, 6, 12, alt ? '#ef4444' : '#f8fafc');
+            _px(ctx, W * 0.5 - 2, cy, 4, 12, '#facc15');
+          }
+        }
+        objs.forEach(o => {
+          if (o.kind === 'good') {
+            _px(ctx, o.x - 8, o.y - 8, 16, 16, preset === 'boat' ? '#f59e0b' : '#22c55e');
+            _px(ctx, o.x - 4, o.y - 4, 8, 8, '#fef08a');
+          } else {
+            if (preset === 'boat') {
+              _px(ctx, o.x - 10, o.y - 8, 20, 16, '#475569');
+              _px(ctx, o.x - 6, o.y - 5, 12, 8, '#64748b');
+            } else if (preset === 'karting') {
+              _px(ctx, o.x - 9, o.y - 11, 18, 22, '#2563eb');
+              _px(ctx, o.x - 5, o.y - 5, 10, 10, '#f8fafc');
+            } else {
+              _px(ctx, o.x - 10, o.y - 6, 20, 12, '#1c1917');
+              _px(ctx, o.x - 6, o.y - 3, 12, 6, '#44403c');
+            }
+          }
+        });
+        // Player sprite
+        if (preset === 'boat') {
+          _px(ctx, px - 8, py - 14, 16, 28, '#f8fafc');
+          _px(ctx, px - 5, py - 18, 10, 6, '#f8fafc');
+          _px(ctx, px - 5, py - 4, 10, 12, '#0284c7');
+        } else if (preset === 'karting') {
+          _px(ctx, px - 11, py - 10, 4, 8, '#0f172a'); _px(ctx, px + 7, py - 10, 4, 8, '#0f172a');
+          _px(ctx, px - 11, py + 4, 4, 8, '#0f172a');  _px(ctx, px + 7, py + 4, 4, 8, '#0f172a');
+          _px(ctx, px - 8, py - 12, 16, 24, '#ef4444');
+          _px(ctx, px - 4, py - 4, 8, 8, '#fde047');
+        } else {
+          _px(ctx, px - 3, py - 12, 6, 24, '#f59e0b');
+          _px(ctx, px - 9, py - 6, 18, 3, '#1e293b');
+          _px(ctx, px - 4, py - 3, 8, 8, '#2563eb');
+        }
+      }
+
+      // Draw particles
+      particles.forEach(p => { _px(ctx, p.x, p.y, 3, 3, p.col); });
+      if (hurtFlash > 0) { _px(ctx, 0, 0, W, H, 'rgba(239,68,68,0.28)'); }
+
+      // Crisp Pixel HUD Top Strip
+      _px(ctx, 0, 0, W, 18, 'rgba(15,23,42,0.78)');
+      const leftSec = Math.max(0, Math.ceil(M.goalSec - elapsed));
+      const prog = Math.min(1, elapsed / M.goalSec);
+      _px(ctx, 6, 5, 110, 8, '#1e293b');
+      _px(ctx, 6, 5, Math.round(110 * prog), 8, '#10b981');
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText(preset === 'tractor' ? `%${Math.round((plowedCount / (plowCols * plowRows)) * 100)} SÜRÜLDÜ` : `PUAN:${score}  ${'♥'.repeat(Math.max(0, hp))}`, 124, 12);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(`${leftSec}s`, W - 26, 12);
+
+      _rafId = requestAnimationFrame(_driveLoop);
+    };
+    _rafId = requestAnimationFrame(_driveLoop);
+  }
+
+  // =========================================================================
+  // ENGINE #2: 16-BIT CAMPFIRE & COOKING DIORAMA ENGINE
+  // Presets: 'campfire' | 'cooking'
+  // =========================================================================
+  function launchCampfireCook(modal, opts, onDone) {
+    stopActive();
+    const preset = opts.preset || 'campfire';
+    const isCamp = preset === 'campfire';
+    const W = 320, H = 200;
+
+    modal.innerHTML = _frameHtml(
+      isCamp ? '🔥 KAMP & HAYATTA KALMA' : '🍳 MUTFAK & PİŞİRME',
+      opts.title || (isCamp ? 'Kırda Kamp Ateşi Yak' : 'Sıcak Yemek Pişir'),
+      isCamp
+        ? 'Çakmak taşını çakıp kıvılcım çıkar, odun ekle ve rüzgâr estiğinde alevi koruyarak ateşi %100 harla!'
+        : 'Malzemeleri sırayla tavaya at ve ateşi altın kıvamda tutarak yemeği yakmadan pişir!',
+      `
+        <div class="relative rounded-xl overflow-hidden border-2 border-[#5c3d24] bg-[#0f172a]">
+          <canvas id="mgv2-canvas" width="${W}" height="${H}" style="width:100%;height:auto;display:block;image-rendering:pixelated;"></canvas>
+        </div>
+        ${isCamp ? `
+          <div class="grid grid-cols-3 gap-2">
+            <button id="mgv2-c1" class="py-2.5 rounded-xl bg-amber-600 active:bg-amber-500 border-2 border-amber-300 text-white font-black text-xs">⚡ Kıvılcım</button>
+            <button id="mgv2-c2" class="py-2.5 rounded-xl bg-[#5c3d24] active:bg-[#7c5231] border-2 border-[#d4a346] text-amber-100 font-black text-xs">🪵 Odun Ekle</button>
+            <button id="mgv2-c3" class="py-2.5 rounded-xl bg-sky-700 active:bg-sky-600 border-2 border-sky-300 text-white font-black text-xs">🛡️ Rüzgâr Siperi</button>
+          </div>
+        ` : `
+          <div class="grid grid-cols-3 gap-2">
+            <button id="mgv2-c1" class="py-2.5 rounded-xl bg-emerald-700 active:bg-emerald-600 border-2 border-emerald-300 text-white font-black text-xs">🥕 Malzeme At</button>
+            <button id="mgv2-c2" class="py-2.5 rounded-xl bg-amber-600 active:bg-amber-500 border-2 border-amber-300 text-white font-black text-xs">🔥 Ateşi Harla</button>
+            <button id="mgv2-c3" class="py-2.5 rounded-xl bg-[#4a321f] active:bg-[#6b482c] border-2 border-[#d4a346] text-amber-100 font-black text-xs">🥄 Karıştır</button>
+          </div>
+        `}
+      `
+    );
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+
+    const canvas = document.getElementById('mgv2-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    let heat = isCamp ? 12 : 42;
+    let progress = 0;
+    let logs = 2;
+    let ingStep = 0;
+    const ingredients = ['🥕 Havuç', '🧅 Soğan', '🥩 Ana Malzeme', '🧂 Baharat'];
+    let windGust = 0;
+    let windTimer = 3.2;
+    let shieldTimer = 0;
+    let elapsed = 0;
+    let finished = false;
+    const embers = [];
+
+    function spawnEmber(x, y, col, n = 6) {
+      for (let i = 0; i < n; i++) {
+        embers.push({ x: x + (Math.random() - 0.5) * 24, y, dx: (Math.random() - 0.5) * 40 + windGust * 35, dy: -30 - Math.random() * 55, col, life: 0.6 + Math.random() * 0.5 });
+      }
+    }
+
+    document.getElementById('mgv2-c1').addEventListener('click', () => {
+      if (finished) return;
+      _sfx('click');
+      if (isCamp) {
+        heat = Math.min(100, heat + (heat < 35 ? 14 : 7));
+        spawnEmber(W * 0.5, 146, '#fef08a', 8);
+      } else {
+        if (ingStep < ingredients.length) {
+          ingStep++; progress = Math.min(100, progress + 14);
+          spawnEmber(W * 0.5, 118, '#86efac', 7);
+          _sfx('good');
+        }
+      }
+    });
+    document.getElementById('mgv2-c2').addEventListener('click', () => {
+      if (finished) return;
+      _sfx('click');
+      if (isCamp) {
+        if (logs < 5) { logs++; heat = Math.min(100, heat + 10); spawnEmber(W * 0.5, 150, '#fb923c', 5); }
+      } else {
+        heat = Math.min(100, heat + 18);
+        spawnEmber(W * 0.5, 156, '#f97316', 6);
+      }
+    });
+    document.getElementById('mgv2-c3').addEventListener('click', () => {
+      if (finished) return;
+      _sfx('click');
+      if (isCamp) {
+        shieldTimer = 2.0;
+        if (windGust !== 0) { progress = Math.min(100, progress + 8); _sfx('good'); }
+      } else {
+        heat = Math.max(10, heat - 16);
+        if (heat >= 40 && heat <= 78) progress = Math.min(100, progress + 9);
+        spawnEmber(W * 0.5, 120, '#e2e8f0', 5);
+      }
+    });
+    document.getElementById('mgv2-abort').addEventListener('click', () => {
+      stopActive(); _sfx('click');
+      onDone({ ok: false, aborted: true, score: 0, story: `${opts.title || 'Aktivite'} yarıda bırakıldı.` });
+    });
+
+    let lastTs = performance.now();
+    const _campLoop = (ts) => {
+      const dt = Math.min(0.05, Math.max(0.008, (ts - lastTs) / 1000));
+      lastTs = ts;
+      elapsed += dt;
+      if (shieldTimer > 0) shieldTimer -= dt;
+
+      if (isCamp) {
+        windTimer -= dt;
+        if (windTimer <= 0) {
+          windGust = windGust === 0 ? (Math.random() < 0.5 ? -1 : 1) : 0;
+          windTimer = windGust !== 0 ? 2.4 : (2.6 + Math.random() * 1.6);
+        }
+        const windDrain = (windGust !== 0 && shieldTimer <= 0) ? 14 : 0;
+        heat = Math.max(0, Math.min(100, heat - (3.5 + windDrain - logs * 0.6) * dt));
+        if (heat >= 45) progress = Math.min(100, progress + (heat * 0.14) * dt);
+        if (heat > 25 && Math.random() < 0.35) spawnEmber(W * 0.5, 140 - heat * 0.25, Math.random() < 0.5 ? '#fde047' : '#fb923c', 1);
+      } else {
+        heat = Math.max(0, Math.min(100, heat - 6.5 * dt));
+        const inGolden = heat >= 42 && heat <= 78;
+        if (inGolden && ingStep >= 2) progress = Math.min(100, progress + 10.5 * dt);
+        else if (heat > 88) progress = Math.max(0, progress - 9 * dt);
+        if (Math.random() < 0.28) spawnEmber(W * 0.5, 114, heat > 85 ? '#475569' : '#f8fafc', 1);
+      }
+
+      for (let i = embers.length - 1; i >= 0; i--) {
+        const e = embers[i];
+        e.x += e.dx * dt; e.y += e.dy * dt; e.life -= dt;
+        if (e.life <= 0) embers.splice(i, 1);
+      }
+
+      if (progress >= 100) {
+        finished = true; stopActive(); _sfx('win');
+        onDone({
+          ok: true, score: 100,
+          story: isCamp
+            ? '🔥 Yıldızların altında sıcacık kamp ateşini harladın; çıtırtılar eşliğinde tüm yorgunluğun eridi!'
+            : '🍳 Kıvamı tam tutturdun! Mis gibi kokan yemeği yakmadan hazırladın.'
+        });
+        return;
+      }
+      if (elapsed >= 24) {
+        finished = true; stopActive(); _sfx('bad');
+        onDone({
+          ok: false, score: Math.round(progress),
+          story: isCamp ? '🌬️ Rüzgâr ateşi söndürdü; közler yarıda kaldı.' : '🍳 Kıvamı kaçırdın, yemek tam pişmedi.'
+        });
+        return;
+      }
+
+      // RENDER 16-BIT DIORAMA
+      ctx.clearRect(0, 0, W, H);
+      if (isCamp) {
+        _px(ctx, 0, 0, W, 110, '#0f172a');
+        _px(ctx, 0, 110, W, 90, '#14532d');
+        // Twinkling pixel stars
+        for (let s = 0; s < 16; s++) {
+          const sx = (s * 43 + 17) % W, sy = (s * 19 + 11) % 72;
+          _px(ctx, sx, sy, 2, 2, Math.sin(elapsed * 3 + s) > 0 ? '#fef08a' : '#94a3b8');
+        }
+        // Silhouette pine trees
+        [28, 70, 248, 286].forEach(tx => {
+          _px(ctx, tx - 3, 98, 6, 16, '#451a03');
+          _px(ctx, tx - 14, 82, 28, 18, '#064e3b');
+          _px(ctx, tx - 10, 68, 20, 16, '#065f46');
+          _px(ctx, tx - 5, 58, 10, 12, '#047857');
+        });
+        // Warm radial ground light (flat pixel steps, 0 ctx.filter!)
+        if (heat > 20) {
+          const r = Math.round(28 + heat * 0.55);
+          _px(ctx, W * 0.5 - r, 134, r * 2, 34, 'rgba(251,146,60,0.16)');
+          _px(ctx, W * 0.5 - r * 0.6, 140, r * 1.2, 22, 'rgba(253,224,71,0.18)');
+        }
+        // Stone ring & logs
+        for (let st = -3; st <= 3; st++) _px(ctx, W * 0.5 + st * 9 - 4, 156, 8, 6, '#64748b');
+        for (let l = 0; l < logs; l++) _px(ctx, W * 0.5 - 16 + l * 4, 148 - (l % 2) * 3, 22, 6, '#78350f');
+        // Animated pixel flame
+        const fh = Math.round(heat * 0.48);
+        if (fh > 4) {
+          const sway = Math.round(Math.sin(elapsed * 11) * 3 + windGust * (shieldTimer > 0 ? 1 : 6));
+          _px(ctx, W * 0.5 - 14 + sway, 150 - fh, 28, fh, '#ea580c');
+          _px(ctx, W * 0.5 - 9 + sway, 150 - fh * 0.78, 18, fh * 0.78, '#facc15');
+          _px(ctx, W * 0.5 - 4 + sway, 150 - fh * 0.45, 8, fh * 0.45, '#fef9c3');
+        }
+        // Wind shield visual
+        if (shieldTimer > 0) {
+          _px(ctx, W * 0.5 - 38, 114, 4, 48, '#38bdf8');
+          _px(ctx, W * 0.5 + 34, 114, 4, 48, '#38bdf8');
+        }
+        if (windGust !== 0) {
+          ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 10px monospace';
+          ctx.fillText(windGust < 0 ? '<<< SERT RÜZGÂR! SİPER AL' : 'SERT RÜZGÂR! SİPER AL >>>', 78, 32);
+        }
+      } else {
+        // Cozy Kitchen / Camp Stove
+        _px(ctx, 0, 0, W, 130, '#3f2e21');
+        _px(ctx, 0, 130, W, 70, '#78350f');
+        // Stove & Cast-Iron Pan
+        _px(ctx, W * 0.5 - 52, 138, 104, 24, '#1e293b');
+        const fh = Math.round(heat * 0.24);
+        if (fh > 2) {
+          _px(ctx, W * 0.5 - 28, 138 - fh, 56, fh, '#f97316');
+          _px(ctx, W * 0.5 - 18, 138 - fh * 0.65, 36, fh * 0.65, '#fde047');
+        }
+        _px(ctx, W * 0.5 - 46, 114, 92, 16, '#0f172a');
+        _px(ctx, W * 0.5 + 46, 118, 34, 6, '#334155'); // handle
+        // Food inside pan
+        const stewCol = heat > 85 ? '#451a03' : (ingStep >= 3 ? '#d97706' : '#ca8a04');
+        _px(ctx, W * 0.5 - 40, 116, 80, 10, stewCol);
+        for (let k = 0; k < ingStep; k++) _px(ctx, W * 0.5 - 28 + k * 18, 117, 7, 5, ['#fb923c', '#fef9c3', '#b91c1c', '#22c55e'][k]);
+        // Golden Heat Meter
+        _px(ctx, 20, 34, W - 40, 12, '#1e293b');
+        _px(ctx, 20 + Math.round((W - 40) * 0.42), 34, Math.round((W - 40) * 0.36), 12, '#15803d');
+        _px(ctx, 20 + Math.round((W - 40) * (heat / 100)) - 2, 31, 4, 18, '#fef08a');
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 10px monospace';
+        ctx.fillText(`Sıradaki: ${ingStep < ingredients.length ? ingredients[ingStep] : '✅ Tüm Malzemeler Tamam!'}`, 20, 62);
+      }
+
+      embers.forEach(e => _px(ctx, e.x, e.y, 3, 3, e.col));
+
+      // Top HUD bar
+      _px(ctx, 0, 0, W, 18, 'rgba(15,23,42,0.82)');
+      _px(ctx, 6, 5, 160, 8, '#1e293b');
+      _px(ctx, 6, 5, Math.round(160 * (progress / 100)), 8, '#f59e0b');
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px monospace';
+      ctx.fillText(`%${Math.round(progress)}`, 174, 12);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(`${Math.max(0, Math.ceil(24 - elapsed))}s`, W - 28, 12);
+
+      _rafId = requestAnimationFrame(_campLoop);
+    };
+    _rafId = requestAnimationFrame(_campLoop);
+  }
+
+  // =========================================================================
+  // ENGINE #3: SKYRIM-STYLE 16-BIT LOCKPICKING ENGINE
+  // =========================================================================
+  function launchLockpick(modal, opts, onDone) {
+    stopActive();
+    const W = 320, H = 205;
+    const sweetSpot = 22 + Math.random() * 136; // 22..158 deg
+    const tolerance = opts.tolerance || 15;
+    let pickAngle = 90;
+    let cylinderRot = 0; // 0..90 deg (90 = unlocked!)
+    let picksLeft = 3;
+    let pickDurability = 100;
+    let turning = false;
+    let finished = false;
+    let msg = 'Açıyı ayarla → ZORLA basılı tut!';
+
+    modal.innerHTML = _frameHtml(
+      '🔓 KİLİT AÇMA (MAYMUNCUK)',
+      opts.title || 'Antika Kilit & Kasa',
+      'Doğru açıyı bulup kilidi 90° çevir. Zorlandığında titremeye başlarsa hemen bırak yoksa maymıncık kırılır!',
+      `
+        <div class="relative rounded-xl overflow-hidden border-2 border-[#5c3d24] bg-[#181411]">
+          <canvas id="mgv2-canvas" width="${W}" height="${H}" style="width:100%;height:auto;display:block;image-rendering:pixelated;touch-action:none;"></canvas>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 bg-[#efe1c4] border border-[#cbb082] rounded-xl px-2.5 py-1.5">
+            <span class="text-[10.5px] font-black text-[#4a321f] shrink-0">Açı:</span>
+            <input id="mgv2-angle" type="range" min="10" max="170" value="90" class="flex-1 accent-amber-600" />
+            <span id="mgv2-ang-lbl" class="text-[11px] font-black text-[#4a321f] w-9 text-right">90°</span>
+          </div>
+          <button id="mgv2-turn" class="w-full py-3 rounded-xl bg-amber-600 active:bg-amber-500 border-2 border-amber-300 text-white font-black text-xs select-none">🔧 ZORLA (BASILI TUT)</button>
+        </div>
+      `
+    );
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+
+    const canvas = document.getElementById('mgv2-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const slider = document.getElementById('mgv2-angle');
+    const angLbl = document.getElementById('mgv2-ang-lbl');
+    const turnBtn = document.getElementById('mgv2-turn');
+
+    slider.addEventListener('input', () => {
+      if (!turning) {
+        pickAngle = Number(slider.value);
+        angLbl.textContent = `${Math.round(pickAngle)}°`;
+      }
+    });
+    const startTurn = (e) => { e.preventDefault(); turning = true; };
+    const endTurn = (e) => { e.preventDefault(); turning = false; };
+    turnBtn.addEventListener('pointerdown', startTurn);
+    turnBtn.addEventListener('pointerup', endTurn);
+    turnBtn.addEventListener('pointerleave', endTurn);
+    turnBtn.addEventListener('pointercancel', endTurn);
+
+    const onKeyDown = (e) => {
+      if (!turning && (e.key === 'ArrowLeft' || e.key === 'a')) { pickAngle = Math.max(10, pickAngle - 4); slider.value = pickAngle; angLbl.textContent = `${Math.round(pickAngle)}°`; }
+      if (!turning && (e.key === 'ArrowRight' || e.key === 'd')) { pickAngle = Math.min(170, pickAngle + 4); slider.value = pickAngle; angLbl.textContent = `${Math.round(pickAngle)}°`; }
+      if (e.key === ' ') { e.preventDefault(); turning = true; }
+    };
+    const onKeyUp = (e) => { if (e.key === ' ') turning = false; };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    _addCleanup(() => { window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp); });
+
+    document.getElementById('mgv2-abort').addEventListener('click', () => {
+      stopActive(); _sfx('click');
+      onDone({ ok: false, aborted: true, score: 0, story: 'Kilit açma girişiminden vazgeçtin.' });
+    });
+
+    let lastTs = performance.now();
+    const _lockLoop = (ts) => {
+      const dt = Math.min(0.05, Math.max(0.008, (ts - lastTs) / 1000));
+      lastTs = ts;
+
+      const dist = Math.abs(pickAngle - sweetSpot);
+      const maxAllowedRot = dist <= tolerance ? 92 : Math.max(6, Math.round(90 * (1 - Math.min(1, (dist - tolerance) / 55))));
+      let straining = false;
+
+      if (turning) {
+        if (cylinderRot < maxAllowedRot) {
+          cylinderRot = Math.min(maxAllowedRot, cylinderRot + 95 * dt);
+        } else {
+          straining = true;
+          pickDurability -= 65 * dt;
+          if (pickDurability <= 0) {
+            picksLeft--;
+            pickDurability = 100;
+            turning = false;
+            cylinderRot = 0;
+            _sfx('bad');
+            msg = picksLeft > 0 ? `💥 ÇIT! Maymıncık kırıldı! Kalan: ${picksLeft}` : '💥 Tüm maymıncıklar kırıldı!';
+            if (picksLeft <= 0) {
+              finished = true; stopActive();
+              onDone({ ok: false, score: 0, story: '🔓 Tüm maymıncıkların kırıldı; kilit açılmadı ve gürültü çıkardın!' });
+              return;
+            }
+          }
+        }
+        if (cylinderRot >= 88) {
+          finished = true; stopActive(); _sfx('win');
+          onDone({ ok: true, score: 100, story: '🔓 KLİK! Hassas el becerinle kilidi tek parça hâlinde açtın!' });
+          return;
+        }
+      } else {
+        cylinderRot = Math.max(0, cylinderRot - 140 * dt);
+      }
+
+      // RENDER 16-BIT BRASS LOCK MECHANISM
+      ctx.clearRect(0, 0, W, H);
+      _px(ctx, 0, 0, W, H, '#1c1917');
+      // Wood door planks behind lock
+      for (let bx = 0; bx < W; bx += 40) _px(ctx, bx, 0, 38, H, bx % 80 === 0 ? '#292018' : '#231b14');
+
+      const cx = W * 0.5, cy = 112;
+      // Outer antique brass housing
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill();
+
+      // Rotating inner cylinder
+      ctx.save();
+      const jitter = straining ? (Math.random() - 0.5) * 0.08 : 0;
+      ctx.rotate((cylinderRot * Math.PI) / 180 + jitter);
+      ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill();
+      // Keyhole slot
+      _px(ctx, -5, -24, 10, 48, '#0c0a09');
+      _px(ctx, -8, -10, 16, 12, '#0c0a09');
+      ctx.restore();
+
+      // Tension wrench (bottom)
+      ctx.save();
+      ctx.rotate((cylinderRot * Math.PI) / 180);
+      _px(ctx, -3, 18, 6, 48, '#94a3b8');
+      _px(ctx, -3, 60, 26, 6, '#cbd5e1');
+      ctx.restore();
+
+      // Lockpick needle (top, controlled by pickAngle)
+      ctx.save();
+      const rad = ((pickAngle - 90) * Math.PI) / 180 + (straining ? (Math.random() - 0.5) * 0.12 : 0);
+      ctx.rotate(rad);
+      _px(ctx, -2, -74, 4, 66, straining ? '#f87171' : '#e2e8f0');
+      _px(ctx, -4, -76, 8, 5, '#fef08a');
+      ctx.restore();
+      ctx.restore();
+
+      // Top HUD
+      _px(ctx, 0, 0, W, 22, 'rgba(15,23,42,0.85)');
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px monospace';
+      ctx.fillText(`MAYMUNCUK: ${'🗝️'.repeat(picksLeft)}  KİLİT: ${Math.round((cylinderRot / 88) * 100)}%`, 10, 14);
+      ctx.fillStyle = straining ? '#fca5a5' : '#cbd5e1';
+      ctx.font = 'bold 9.5px sans-serif';
+      ctx.fillText(straining ? '⚠️ SIKIŞTI! BIRAK VE AÇIYI DEĞİŞTİR!' : msg.slice(0, 48), 10, H - 8);
+
+      _rafId = requestAnimationFrame(_lockLoop);
+    };
+    _rafId = requestAnimationFrame(_lockLoop);
+  }
+
+  // =========================================================================
+  // ENGINE #4: SOCIAL DIALOGUE, DATE & NEGOTIATION ENGINE
+  // Presets: 'date' | 'negotiate'
+  // =========================================================================
+  function launchSocialDialogue(modal, opts, onDone) {
+    stopActive();
+    const isNeg = opts.preset === 'negotiate';
+    const g = (typeof appState !== 'undefined' && appState.game) ? appState.game : null;
+    const playerName = (g && g.player && g.player.name) || 'Sen';
+    const playerAv = (g && g.player && typeof renderAvatarSVG === 'function')
+      ? renderAvatarSVG(g.player.avatar, { size: 46, age: g.player.age, mood: g.player.mood, gender: g.player.gender })
+      : `<div class="w-11 h-11 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black">👤</div>`;
+
+    let round = 0;
+    let meter = isNeg ? 65 : 50; // patience (negotiate) or chemistry (date)
+    let dealVal = opts.baseVal || 120;
+    let moodText = isNeg ? 'Temkinli' : 'Meraklı';
+
+    const turns = isNeg ? [
+      {
+        npc: opts.npcName || 'Usta / Karşı Taraf',
+        line: `"Bu işin piyasası belli, ${dealVal} altı kurtarmaz. Senin teklifin ne?"`,
+        choices: [
+          { lbl: '📊 Piyasa verisiyle mantıklı indirim iste', dMeter: +8, dVal: -18, mood: 'Saygılı', log: 'Rakamlara hâkim olman dikkatini çekti.' },
+          { lbl: '🤝 Uzun vadeli çalışma sözü ver', dMeter: +14, dVal: -12, mood: 'Sıcak', log: 'Güven verici yaklaşımın masayı yumuşattı.' },
+          { lbl: '🔥 "Bu fiyata başka yerde yarısı!" diye sert blöf yap', dMeter: -28, dVal: -30, mood: 'Gergin', log: 'Kaşları çatıldı ama fiyatı kırmak zorunda kaldı.' }
+        ]
+      },
+      {
+        npc: opts.npcName || 'Usta / Karşı Taraf',
+        line: '"İyi pazarlıkçısın... Son bir hamle yapalım, masadan ikimiz de kazançlı kalkalım."',
+        choices: [
+          { lbl: '✨ Küçük bir ek avantajla el sıkış', dMeter: +15, dVal: -10, mood: 'Memnun', log: 'İki tarafın da yüzü güldü!' },
+          { lbl: '🎯 Son kez %15 daha bastır', dMeter: -22, dVal: -22, mood: 'Sabırsız', log: 'Sabrı sınırda ama ciddi bir kazanç kopardın.' },
+          { lbl: '🙏 Mevcut teklifi nezaketle kabul et', dMeter: +10, dVal: 0, mood: 'Güvenli', log: 'Temiz ve sorunsuz bir anlaşma.' }
+        ]
+      }
+    ] : [
+      {
+        npc: opts.npcName || 'Yakın Arkadaş / Buluşma',
+        line: '"Bugün kafam biraz doluydu ama seninle çıkmak iyi geldi. Sence bu şehirde en güzel an hangisi?"',
+        choices: [
+          { lbl: '💙 Gözlerinin içine bakıp samimiyetle dinle', dMeter: +22, dVal: 0, mood: 'Etkilenmiş', log: 'Kendini gerçekten anlaşılmış hissetti.' },
+          { lbl: '😄 Eski komik bir anıyla ortamı neşelendir', dMeter: +18, dVal: 0, mood: 'Neşeli', log: 'Kahkahası masadaki tüm gerginliği aldı!' },
+          { lbl: '📱 Bir yandan telefona bakıp geçiştir', dMeter: -25, dVal: 0, mood: 'Kırgın', log: 'İlgisizliğin ortamı soğuttu.' }
+        ]
+      },
+      {
+        npc: opts.npcName || 'Yakın Arkadaş / Buluşma',
+        line: '"Zaman nasıl geçti anlamadım... Haftaya yine görüşelim mi?"',
+        choices: [
+          { lbl: '🌟 "Kesinlikle! Bu kez planı ben yapıyorum."', dMeter: +24, dVal: 0, mood: 'Mutlu', log: 'Aranızdaki bağ belirgin şekilde güçlendi!' },
+          { lbl: '☕ "İşlerime bakayım, haberleşiriz."', dMeter: -10, dVal: 0, mood: 'Mesafeli', log: 'Biraz mesafe girdi ama kapı kapanmadı.' }
+        ]
+      }
+    ];
+
+    let lastLog = isNeg ? 'Masa başındasın; karşı tarafın sabrını okuyarak hamleni seç.' : 'Sohbet başladı; tonun ve empatin bağınızı belirleyecek.';
+
+    function renderTurn() {
+      if (round >= turns.length || meter <= 0) {
+        stopActive();
+        const win = meter >= (isNeg ? 30 : 55);
+        _sfx(win ? 'win' : 'bad');
+        onDone({
+          ok: win,
+          score: Math.max(0, Math.min(100, meter)),
+          story: isNeg
+            ? (win ? `🤝 Masa başında ustaca pazarlık yaptın; anlaşma sağlandı (${moodText})!` : '💥 Karşı tarafın sabrı taştı ve masadan kalktı.')
+            : (win ? `💛 Harika bir buluşmaydı! Sohbet derinleşti ve aranızdaki bağ güçlendi (${moodText}).` : '🌧️ İletişim kopukluğu yüzünden buluşma biraz soğuk bitti.')
+        });
+        return;
+      }
+      const t = turns[round];
+      modal.innerHTML = _frameHtml(
+        isNeg ? '🤝 MASA BAŞI PAZARLIK' : '💬 BULUŞMA & DİYALOG',
+        opts.title || (isNeg ? 'Pazarlık Masası' : 'Samimi Buluşma'),
+        '',
+        `
+          <div class="p-3 rounded-xl bg-[#2a1c12] border-2 border-[#c69c53] text-amber-50 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${playerAv}
+                <div class="text-[11px] font-black text-amber-200">${playerName}</div>
+              </div>
+              <div class="text-center">
+                <div class="text-[9.5px] uppercase font-black text-amber-300">${isNeg ? 'Sabır' : 'Kimya'} %${Math.max(0, Math.min(100, meter))}</div>
+                <div class="w-24 h-2 rounded-full bg-black/50 overflow-hidden mt-0.5"><div class="h-full ${meter >= 50 ? 'bg-emerald-400' : 'bg-rose-400'}" style="width:${Math.max(0, Math.min(100, meter))}%"></div></div>
+                <div class="text-[9.5px] font-bold text-slate-300 mt-0.5">Ruh Hali: ${moodText}</div>
+              </div>
+              <div class="w-11 h-11 rounded-full bg-amber-700 border-2 border-amber-300 flex items-center justify-center text-xl">🧑‍💼</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#f6ebd6] text-[#2c1a0e] text-[12px] font-bold leading-snug border border-[#c69c53]">
+              <div class="text-[10px] font-black text-[#8c6239] mb-0.5">${t.npc}</div>
+              ${t.line}
+            </div>
+            <div class="text-[10.5px] font-semibold text-amber-200/85 italic">${lastLog}</div>
+          </div>
+          <div class="flex flex-col gap-2">
+            ${t.choices.map((c, idx) => `
+              <button data-dlg-idx="${idx}" class="w-full py-2.5 px-3 rounded-xl bg-[#efe1c4] hover:bg-[#e7d3ab] border border-[#b5976d] text-left text-[12px] font-extrabold text-[#2c1a0e]">${c.lbl}</button>
+            `).join('')}
+          </div>
+        `
+      );
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.getElementById('mgv2-abort').addEventListener('click', () => {
+        stopActive(); _sfx('click');
+        onDone({ ok: false, aborted: true, score: 0, story: 'Görüşmeden erken ayrıldın.' });
+      });
+      modal.querySelectorAll('[data-dlg-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ch = t.choices[Number(btn.dataset.dlgIdx)];
+          _sfx(ch.dMeter >= 0 ? 'good' : 'bad');
+          meter = Math.max(0, Math.min(100, meter + ch.dMeter));
+          dealVal = Math.max(20, dealVal + ch.dVal);
+          moodText = ch.mood;
+          lastLog = ch.log;
+          round++;
+          renderTurn();
+        });
+      });
+    }
+    renderTurn();
+  }
+
+  // =========================================================================
+  // ENGINE #5: LIVING 16-BIT ANIMATED VIGNETTE (Calm Routines — NO 4-word stubs!)
+  // =========================================================================
+  function launchLivingVignette(modal, opts, onDone) {
+    stopActive();
+    const W = 320, H = 155;
+    const theme = opts.scene || 'reading'; // 'reading' | 'stargaze' | 'rain_coffee'
+    const title = opts.title || (theme === 'stargaze' ? 'Yıldız Gözlemi' : 'Sessiz Okuma Saati');
+    const thoughts = theme === 'stargaze'
+      ? ['🔭 Kutup yıldızını odaklayıp not al (+Zekâ)', '✨ Sessizce gökyüzünü izleyip huzur bul (+Mutluluk)']
+      : ['📖 Altını çizip yeni bir fikir not al (+Zekâ)', '☕ Sayfaların akışına bırakıp zihnini dinlendir (+Huzur)'];
+
+    modal.innerHTML = _frameHtml(
+      '🎬 YAŞAYAN SAHNE',
+      title,
+      opts.desc || 'Anın tadını çıkar ve bu sakin dakikanın sana ne katacağını seç.',
+      `
+        <div class="relative rounded-xl overflow-hidden border-2 border-[#5c3d24] bg-[#0f172a]">
+          <canvas id="mgv2-canvas" width="${W}" height="${H}" style="width:100%;height:auto;display:block;image-rendering:pixelated;"></canvas>
+        </div>
+        <div class="flex flex-col gap-2">
+          ${thoughts.map((th, i) => `<button data-vig-i="${i}" class="w-full py-2.5 px-3 rounded-xl bg-[#efe1c4] hover:bg-[#e7d3ab] border border-[#b5976d] text-left text-[12px] font-extrabold text-[#2c1a0e]">${th}</button>`).join('')}
+        </div>
+      `
+    );
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+
+    const canvas = document.getElementById('mgv2-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    let t = 0;
+
+    const _vigLoop = () => {
+      t += 0.03;
+      ctx.clearRect(0, 0, W, H);
+      if (theme === 'stargaze') {
+        _px(ctx, 0, 0, W, H, '#090d1a');
+        for (let i = 0; i < 28; i++) {
+          const sx = (i * 53 + 11) % W, sy = (i * 29 + 7) % 115;
+          _px(ctx, sx, sy, 2, 2, Math.sin(t * 2 + i) > 0.2 ? '#fef08a' : '#64748b');
+        }
+        // Shooting star
+        const ssx = ((t * 55) % (W + 80)) - 40;
+        _px(ctx, ssx, 28 + ssx * 0.12, 12, 2, '#e0f2fe');
+        // Rooftop silhouette + telescope
+        _px(ctx, 0, 122, W, 33, '#1e293b');
+        _px(ctx, 130, 96, 4, 28, '#94a3b8');
+        _px(ctx, 118, 94, 34, 7, '#f59e0b');
+        _px(ctx, 152, 92, 6, 10, '#bae6fd');
+      } else {
+        // Warm lamp-lit desk, open book with turning pages, rain outside window!
+        _px(ctx, 0, 0, W, H, '#291c14');
+        // Window with falling rain
+        _px(ctx, 20, 14, 96, 72, '#0f172a');
+        _px(ctx, 20, 14, 96, 3, '#78350f'); _px(ctx, 20, 83, 96, 3, '#78350f');
+        _px(ctx, 66, 14, 4, 72, '#78350f');
+        for (let r = 0; r < 14; r++) {
+          const rx = 26 + ((r * 19) % 84);
+          const ry = 18 + ((t * 60 + r * 17) % 62);
+          _px(ctx, rx, ry, 2, 6, '#38bdf8');
+        }
+        // Desk + warm lamp glow
+        _px(ctx, 0, 106, W, 49, '#5c3d24');
+        _px(ctx, 232, 34, 38, 18, '#f59e0b');
+        _px(ctx, 248, 52, 6, 54, '#b45309');
+        _px(ctx, 175, 52, 120, 62, 'rgba(253,224,71,0.12)');
+        // Open book + page flip animation
+        _px(ctx, 118, 96, 86, 26, '#fef3c7');
+        _px(ctx, 160, 96, 3, 26, '#b45309');
+        const flip = Math.round(Math.sin(t * 2.2) * 18);
+        _px(ctx, 160 + Math.min(0, flip), 93, Math.abs(flip) + 4, 24, '#fffbeb');
+        // Steaming mug
+        _px(ctx, 224, 98, 14, 16, '#e11d48');
+        const stY = Math.round((t * 14) % 14);
+        _px(ctx, 228, 92 - stY, 3, 4, 'rgba(248,250,252,0.7)');
+        _px(ctx, 233, 88 - ((stY + 6) % 14), 3, 4, 'rgba(248,250,252,0.5)');
+      }
+      _rafId = requestAnimationFrame(_vigLoop);
+    };
+    _rafId = requestAnimationFrame(_vigLoop);
+
+    document.getElementById('mgv2-abort').addEventListener('click', () => {
+      stopActive(); _sfx('click');
+      onDone({ ok: true, score: 60, story: `${title} kısa ama dinlendirici geçti.` });
+    });
+    modal.querySelectorAll('[data-vig-i]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.vigI);
+        stopActive(); _sfx('win');
+        onDone({
+          ok: true, score: 100,
+          intellect: idx === 0 ? 3 : 1,
+          happiness: idx === 1 ? 6 : 4,
+          story: idx === 0
+            ? `📖 ${title} sırasında zihninde yeni bir pencere açıldı; notlarını aldın.`
+            : `✨ ${title} sana derin bir sükûnet ve taze enerji verdi.`
+        });
+      });
+    });
+  }
+
+  // =========================================================================
+  // SMART ROUTER: Intercepts matching activities in live game -> V2 Engine!
+  // =========================================================================
+  function resolvePreset(act, sc) {
+    const txt = `${(act && act.label) || ''} ${(sc && sc.t) || ''} ${(sc && sc.d) || ''}`.toLocaleLowerCase('tr');
+    if (/karting|ralli|araba|yarış|hız sınır|direksiyon|sürüş/i.test(txt)) return { engine: 'drive', preset: 'karting' };
+    if (/at bin|binicilik|pony|engelli koşu/i.test(txt)) return { engine: 'drive', preset: 'horse' };
+    if (/tekne|yat|yelken|kayık|kürek|sandal|kano|sörf/i.test(txt)) return { engine: 'drive', preset: 'boat' };
+    if (/bisiklet|kaykay|paten|kurye|slalom/i.test(txt)) return { engine: 'drive', preset: 'bike' };
+    if (/traktör|tarla|çiftlik|hasat|zeytin/i.test(txt)) return { engine: 'drive', preset: 'tractor' };
+    if (/kamp|ateş|çadır|odun|soba/i.test(txt)) return { engine: 'camp', preset: 'campfire' };
+    if (/yemek|pişir|kurabiye|mutfak|fırın|tava|çorba|barista|kahve dem/i.test(txt)) return { engine: 'camp', preset: 'cooking' };
+    if (/kilit|maymıncık|kasa|hırsız|sız|kaçış|soygun/i.test(txt)) return { engine: 'lockpick', preset: 'lockpick' };
+    if (/pazarlık|teklif|ihale|zam|kira|takas|ortaklık|telif/i.test(txt)) return { engine: 'social', preset: 'negotiate' };
+    if (/buluş|randevu|sevgili|itiraf|sohbet|aile|evlilik|kalp/i.test(txt)) return { engine: 'social', preset: 'date' };
+    if (/yıldız|teleskop|gökyüzü|gözlem/i.test(txt)) return { engine: 'vignette', scene: 'stargaze' };
+    if (/kitap|okuma|yağmur|günlük|şiir|kütüphane|radyo/i.test(txt)) return { engine: 'vignette', scene: 'reading' };
+    return null;
+  }
+
+  function tryLaunch(modal, act, sc, g, onFinish) {
+    const match = resolvePreset(act, sc);
+    if (!match || !modal) return false;
+    const title = (sc && sc.t) || (act && act.label) || 'Aktivite';
+    const desc = (sc && sc.d) || '';
+    const wrapDone = (res) => {
+      if (res && res.aborted) {
+        if (typeof closeModal === 'function') closeModal();
+        return;
+      }
+      const win = !!(res && res.ok);
+      onFinish({
+        customTitle: title,
+        happiness: (res && res.happiness) || (win ? 6 : -2),
+        intellect: (res && res.intellect) || (win && match.engine === 'lockpick' ? 2 : 0),
+        health: win && match.engine === 'drive' ? 2 : 0,
+        charisma: win && match.engine === 'social' ? 3 : 0,
+        cash: win && (match.preset === 'negotiate' || match.engine === 'lockpick') ? (g && g.player && g.player.age < 18 ? 25 : 140) : 0,
+        xp: win ? ((act && act.xp) || 14) + 8 : 5,
+        story: (res && res.story) || (win ? `${title} başarıyla tamamlandı!` : `${title} beklediğin gibi gitmedi.`)
+      });
+    };
+
+    if (match.engine === 'drive') launchDriveRideSteer(modal, { preset: match.preset, title }, wrapDone);
+    else if (match.engine === 'camp') launchCampfireCook(modal, { preset: match.preset, title }, wrapDone);
+    else if (match.engine === 'lockpick') launchLockpick(modal, { title }, wrapDone);
+    else if (match.engine === 'social') launchSocialDialogue(modal, { preset: match.preset, title }, wrapDone);
+    else if (match.engine === 'vignette') launchLivingVignette(modal, { scene: match.scene, title, desc }, wrapDone);
+    else return false;
+    return true;
+  }
+
+  return {
+    stopActive,
+    resolvePreset,
+    tryLaunch,
+    launchDriveRideSteer,
+    launchCampfireCook,
+    launchLockpick,
+    launchSocialDialogue,
+    launchLivingVignette
+  };
+})();
+if (typeof window !== 'undefined') window.MiniGameEnginesV2 = MiniGameEnginesV2;
+</script>
+  <script>
+    const modal = document.getElementById('modal-root');
+    const lastRes = document.getElementById('lab-last-result');
+    function closeModal() {
+      if (window.MiniGameEnginesV2) MiniGameEnginesV2.stopActive();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.innerHTML = '';
+    }
+    function onFinish(res) {
+      closeModal();
+      lastRes.textContent = (res.ok ? '✅ ' : '⚠️ ') + (res.story || 'Tamamlandı') + (typeof res.score === 'number' ? ` (Skor: ${res.score})` : '');
+    }
+    document.querySelectorAll('[data-run]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [eng, preset] = btn.dataset.run.split(':');
+        if (eng === 'drive') MiniGameEnginesV2.launchDriveRideSteer(modal, { preset }, onFinish);
+        else if (eng === 'camp') MiniGameEnginesV2.launchCampfireCook(modal, { preset }, onFinish);
+        else if (eng === 'lockpick') MiniGameEnginesV2.launchLockpick(modal, {}, onFinish);
+        else if (eng === 'social') MiniGameEnginesV2.launchSocialDialogue(modal, { preset }, onFinish);
+        else if (eng === 'vignette') MiniGameEnginesV2.launchLivingVignette(modal, { scene: preset }, onFinish);
+      });
+    });
+  </script>
+</body>
+</html>
