@@ -1,5 +1,5 @@
 // Butterfly Effect 2 — Offline-First PWA Service Worker (Always-Fresh HTML + Cached Sprites)
-const CACHE_NAME = 'bfe2-static-v21';
+const CACHE_NAME = 'bfe2-static-v22';
 const CORE_ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
