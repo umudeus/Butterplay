@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Butterplay — Test & Geliştirme Laboratuvarı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#09090b',
+                            900: '#121215',
+                            850: '#18181c',
+                            800: '#222227',
+                            700: '#2e2e35',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121215;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e2e35;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #42424d;
+        }
+
+        /* PDF Yazdırma Stilleri */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 15mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-family: 'Inter', sans-serif !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #d1d5db !important;
+                background: #f9fafb !important;
+                border-radius: 8px !important;
+                padding: 16px !important;
+                margin-bottom: 16px !important;
+                color: #111827 !important;
+            }
+            .print-img {
+                max-height: 360px !important;
+                width: auto !important;
+                max-width: 100% !important;
+                object-fit: contain !important;
+                border: 1px solid #e5e7eb !important;
+                border-radius: 6px !important;
+                margin-top: 10px !important;
+            }
+            .print-badge {
+                border: 1px solid #9ca3af !important;
+                color: #111827 !important;
+                background: #ffffff !important;
+                font-weight: 600 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-studio-950 text-zinc-200 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 lg:h-screen lg:overflow-hidden flex flex-col">
+
+    <!-- Üst Bilgi & Bildirim Çubuğu (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- Görsel Büyütme Modalı -->
+    <div id="image-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 no-print" onclick="closeImageModal()">
+        <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
+            <button onclick="closeImageModal()" class="absolute -top-10 right-0 text-zinc-400 hover:text-white flex items-center gap-1.5 text-sm font-medium bg-studio-800 px-3 py-1.5 rounded-lg border border-studio-700">
+                <span>Kapat</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <img id="modal-img" src="" alt="Büyütülmüş Ekran Görüntüsü" class="max-h-[82vh] w-auto rounded-xl border border-studio-700 shadow-2xl object-contain">
+        </div>
+    </div>
+
+    <!-- Özel Onay Modalı (confirm() yerine) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-studio-900 border border-studio-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h3 id="confirm-title" class="text-lg font-semibold text-white mb-2">Onay Gerekiyor</h3>
+            <p id="confirm-desc" class="text-sm text-zinc-400 mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-studio-800 hover:bg-studio-700 text-zinc-300 transition">Vazgeç</button>
+                <button id="confirm-action-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition">Onayla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YAZDIRMA (PDF) GÖRÜNÜMÜ (Sadece Ctrl+P / Rapor Oluştur sırasında görünür) -->
+    <div id="print-area" class="hidden print-only print-container"></div>
+
+    <!-- ANA UYGULAMA DÜZENİ -->
+    <div class="flex-1 flex flex-col lg:flex-row lg:h-full lg:overflow-hidden no-print">
+        
+        <!-- SOL PANEL: BUTTERPLAY OYUN ALANI -->
+        <section id="game-panel" class="w-full lg:w-1/2 flex flex-col border-b lg:border-b-0 lg:border-r border-studio-800 bg-studio-950 shrink-0">
+            <!-- Oyun Üst Bar -->
+            <div class="h-12 px-4 bg-studio-900 border-b border-studio-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="font-semibold text-sm text-white tracking-tight">Butterplay</span>
+                    <span class="text-xs text-zinc-500 hidden sm:inline font-mono">umudeus.github.io/Butterplay</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <!-- Mobil Oyun Yüksekliği Geçişi -->
+                    <button onclick="toggleMobileGameHeight()" id="mobile-height-btn" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-xs font-medium text-zinc-300 flex items-center gap-1 transition" title="Oyun Alanı Boyutu">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                        <span id="mobile-height-label">Küçült</span>
+                    </button>
+                    <!-- Yenile -->
+                    <button onclick="reloadGame()" class="p-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-zinc-300 hover:text-white transition" title="Oyunu Yeniden Başlat">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
+                    <!-- Yeni Sekmede Aç -->
+                    <a href="https://umudeus.github.io/Butterplay/" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-zinc-300 hover:text-white transition" title="Yeni Sekmede Aç">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Oyun Iframe Konteyneri -->
+            <div id="iframe-wrapper" class="w-full h-[54vh] sm:h-[60vh] lg:h-full relative bg-black transition-all duration-300">
+                <iframe 
+                    id="game-iframe"
+                    src="https://umudeus.github.io/Butterplay/" 
+                    class="w-full h-full border-0"
+                    allow="autoplay; fullscreen; gamepad"
+                    loading="eager">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- SAĞ PANEL: TEST DEFTERİ & SPRINT YÖNETİMİ -->
+        <section class="w-full lg:w-1/2 flex flex-col lg:h-full bg-studio-900/60 overflow-hidden">
+            
+            <!-- Üst Kontrol & Sprint Yönetimi -->
+            <header class="p-4 bg-studio-900 border-b border-studio-800 flex flex-col gap-3 shrink-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+                        <select id="sprint-selector" onchange="switchSprint(this.value)" class="bg-studio-850 border border-studio-700 text-white text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500 transition cursor-pointer max-w-[220px] truncate">
+                        </select>
+                        <button onclick="renameCurrentSprint()" class="p-2 rounded-xl bg-studio-850 hover:bg-studio-800 border border-studio-700 text-zinc-400 hover:text-white transition" title="Bölüm Adını Düzenle">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Yeni Çalışma Bölümü Başlat Butonu -->
+                    <button onclick="promptNewSprint()" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 hover:text-indigo-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Yeni Çalışma Bölümü Başlat</span>
+                    </button>
+                </div>
+
+                <!-- Raporlama ve Antigravity Dışa Aktarım Butonları -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-studio-800/80">
+                    <div class="text-xs text-zinc-400 flex items-center gap-2">
+                        <span id="sprint-date-label" class="font-mono text-zinc-500"></span>
+                        <span>•</span>
+                        <span id="item-count-label" class="font-medium text-zinc-300">0 Kayıt</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyAntigravityPrompt()" class="px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 border border-studio-700 text-zinc-200 text-xs font-medium flex items-center gap-1.5 transition" title="Antigravity için yapılandırılmış Markdown metnini panoya kopyalar">
+                            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                            <span>Antigravity Metni Kopyala</span>
+                        </button>
+
+                        <button onclick="generatePDFReport()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-950/50 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            <span>Rapor Oluştur (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KAYDIRILABİLİR İÇERİK: FORM + KAYIT LİSTESİ -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-5">
+                
+                <!-- YENİ KAYIT EKLEME / DÜZENLEME FORMU -->
+                <div id="entry-form-card" class="bg-studio-850 border border-studio-700/80 rounded-2xl p-4 shadow-xl space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <span id="form-mode-title" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Yeni Test Notu Ekle</span>
+                        <button id="cancel-edit-btn" onclick="resetForm()" class="hidden text-xs text-rose-400 hover:text-rose-300 font-medium">Düzenlemeyi İptal Et</button>
+                    </div>
+
+                    <!-- Kategori Seçici -->
+                    <div class="flex flex-wrap gap-2" id="category-pills">
+                        <button type="button" data-cat="bug" onclick="selectCategory('bug')" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span> Hata / Bug
+                        </button>
+                        <button type="button" data-cat="feature" onclick="selectCategory('feature')" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Yeni Fikir
+                        </button>
+                        <button type="button" data-cat="ui" onclick="selectCategory('ui')" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> UI / Görsel
+                        </button>
+                        <button type="button" data-cat="balance" onclick="selectCategory('balance')" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Mekanik / Denge
+                        </button>
+                    </div>
+
+                    <!-- Ekran Görüntüsü Yükleme / Yapıştırma Alanı -->
+                    <div id="drop-zone" class="relative border-2 border-dashed border-studio-700 hover:border-emerald-500/60 rounded-xl p-3 transition bg-studio-900/60 text-center cursor-pointer" onclick="document.getElementById('file-input').click()">
+                        <input type="file" id="file-input" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+                        
+                        <!-- Boş Durum -->
+                        <div id="upload-placeholder" class="py-2 flex flex-col items-center justify-center gap-1.5">
+                            <div class="flex items-center gap-2 text-zinc-400">
+                                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <span class="text-xs font-medium text-zinc-300">Ekran Görüntüsü Ekle veya Yapıştır (<kbd class="px-1.5 py-0.5 bg-studio-800 rounded text-[10px] border border-studio-700 font-mono">Ctrl+V</kbd>)</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-500">Telefondan galeri seçebilir veya bilgisayarda ekran görüntüsü alıp doğrudan yapıştırabilirsin</p>
+                        </div>
+
+                        <!-- Önizleme Durumu -->
+                        <div id="image-preview-box" class="hidden relative group" onclick="event.stopPropagation()">
+                            <img id="preview-img" src="" alt="Önizleme" class="max-h-44 mx-auto rounded-lg border border-studio-700 object-contain">
+                            <button type="button" onclick="clearImage()" class="absolute top-2 right-2 bg-rose-600 hover:bg-rose-500 text-white p-1.5 rounded-lg shadow-lg text-xs font-medium flex items-center gap-1 transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                <span>Kaldır</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Not Alanı -->
+                    <div>
+                        <textarea 
+                            id="note-input" 
+                            rows="3" 
+                            placeholder="Gördüğün hatayı, iyileştirme fikrini veya Antigravity'nin tam olarak ne yapmasını istediğini yaz..."
+                            class="w-full bg-studio-900 border border-studio-700 focus:border-emerald-500 rounded-xl p-3 text-sm text-white placeholder-zinc-500 focus:outline-none transition resize-y"></textarea>
+                    </div>
+
+                    <!-- Kaydet Butonu -->
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-[11px] text-zinc-500">Otomatik sıkıştırılır ve tarayıcıda saklanır</span>
+                        <button type="button" onclick="saveEntry()" id="save-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-950/40 flex items-center gap-2 transition active:scale-[0.99]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span id="save-btn-text">Kaydet</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KAYITLAR LİSTESİ -->
+                <div class="space-y-3 pb-8">
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Bölüm Kayıtları</h2>
+                        <div class="flex gap-1.5">
+                            <button onclick="filterEntries('all')" data-filter="all" class="filter-btn text-[11px] px-2 py-0.5 rounded-md bg-studio-800 text-white font-medium">Tümü</button>
+                            <button onclick="filterEntries('bug')" data-filter="bug" class="filter-btn text-[11px] px-2 py-0.5 rounded-md text-zinc-400 hover:text-white">Hata</button>
+                            <button onclick="filterEntries('feature')" data-filter="feature" class="filter-btn text-[11px] px-2 py-0.5 rounded-md text-zinc-400 hover:text-white">Fikir</button>
+                        </div>
+                    </div>
+
+                    <div id="entries-list" class="space-y-3">
+                        <!-- Dinamik olarak doldurulacak -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /**
+         * Butterplay Test & Geliştirme Laboratuvarı
+         * Veriler yüksek kapasiteli ekran görüntüleri için tarayıcıda IndexedDB üzerinde tutulur.
+         */
+
+        const DB_NAME = 'ButterplayTestLabDB';
+        const DB_VERSION = 1;
+        let db = null;
+
+        // Uygulama Durumu (State)
+        let state = {
+            sprints: [],
+            activeSprintId: null,
+            entries: [],
+            selectedCategory: 'bug',
+            currentImageBase64: null,
+            editingEntryId: null,
+            currentFilter: 'all',
+            mobileGameCollapsed: false
+        };
+
+        const CATEGORIES = {
+            bug: {
+                label: 'Hata / Bug',
+                badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+                pillActive: 'bg-rose-500/20 border-rose-500 text-rose-200',
+                dot: 'bg-rose-500'
+            },
+            feature: {
+                label: 'Yeni Fikir',
+                badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                pillActive: 'bg-indigo-500/20 border-indigo-500 text-indigo-200',
+                dot: 'bg-indigo-500'
+            },
+            ui: {
+                label: 'UI / Görsel',
+                badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                pillActive: 'bg-amber-500/20 border-amber-500 text-amber-200',
+                dot: 'bg-amber-500'
+            },
+            balance: {
+                label: 'Mekanik / Denge',
+                badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                pillActive: 'bg-emerald-500/20 border-emerald-500 text-emerald-200',
+                dot: 'bg-emerald-500'
+            }
+        };
+
+        // --- INDEXEDDB KURULUMU ---
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains('sprints')) {
+                        database.createObjectStore('sprints', { keyPath: 'id' });
+                    }
+                    if (!database.objectStoreNames.contains('entries')) {
+                        const entryStore = database.createObjectStore('entries', { keyPath: 'id' });
+                        entryStore.createIndex('sprintId', 'sprintId', { unique: false });
+                    }
+                };
+
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+
+                request.onerror = (e) => {
+                    console.error('IndexedDB hatası:', e);
+                    reject(e);
+                };
+            });
+        }
+
+        function dbGetAll(storeName) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbPut(storeName, item) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const req = store.put(item);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbDelete(storeName, id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const req = store.delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        // --- BAŞLANGIÇ YÜKLEMESİ ---
+        async function bootstrap() {
+            try {
+                await initDB();
+                let sprints = await dbGetAll('sprints');
+                
+                if (sprints.length === 0) {
+                    const initialSprint = {
+                        id: 'sprint_' + Date.now(),
+                        name: 'Bölüm 1 — İlk Test Turu',
+                        createdAt: new Date().toISOString()
+                    };
+                    await dbPut('sprints', initialSprint);
+                    sprints = [initialSprint];
+                }
+
+                // Kronolojik sırala (en yeni en üstte veya sırayla)
+                sprints.sort((a, b) => a.id.localeCompare(b.id));
+                state.sprints = sprints;
+
+                const savedActive = localStorage.getItem('butterplay_active_sprint');
+                if (savedActive && sprints.some(s => s.id === savedActive)) {
+                    state.activeSprintId = savedActive;
+                } else {
+                    state.activeSprintId = sprints[sprints.length - 1].id;
+                }
+
+                selectCategory('bug');
+                await loadSprintData();
+                setupPasteAndDragDrop();
+            } catch (err) {
+                showToast('Veritabanı başlatılırken bir sorun oluştu.', 'error');
+            }
+        }
+
+        async function loadSprintData() {
+            const allEntries = await dbGetAll('entries');
+            state.entries = allEntries
+                .filter(item => item.sprintId === state.activeSprintId)
+                .sort((a, b) => b.createdAt - a.createdAt);
+
+            renderSprintHeader();
+            renderEntries();
+        }
+
+        // --- SPRINT (ÇALIŞMA BÖLÜMÜ) İŞLEMLERİ ---
+        function renderSprintHeader() {
+            const selector = document.getElementById('sprint-selector');
+            selector.innerHTML = '';
+
+            state.sprints.forEach(sprint => {
+                const opt = document.createElement('option');
+                opt.value = sprint.id;
+                opt.textContent = sprint.name;
+                if (sprint.id === state.activeSprintId) opt.selected = true;
+                selector.appendChild(opt);
+            });
+
+            const activeSprint = state.sprints.find(s => s.id === state.activeSprintId);
+            if (activeSprint) {
+                const dateObj = new Date(activeSprint.createdAt);
+                document.getElementById('sprint-date-label').textContent = dateObj.toLocaleDateString('tr-TR', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                });
+            }
+            document.getElementById('item-count-label').textContent = `${state.entries.length} Kayıt`;
+        }
+
+        async function switchSprint(sprintId) {
+            state.activeSprintId = sprintId;
+            localStorage.setItem('butterplay_active_sprint', sprintId);
+            resetForm();
+            await loadSprintData();
+            showToast('Çalışma bölümüne geçildi.');
+        }
+
+        function promptNewSprint() {
+            const nextNum = state.sprints.length + 1;
+            showConfirmModal(
+                'Yeni Çalışma Bölümü Başlat',
+                `Mevcut bölüm arşivde saklanacak ve "${`Bölüm ${nextNum}`}" adıyla tertemiz yeni bir test listesi açılacak. Onaylıyor musun?`,
+                async () => {
+                    const newSprint = {
+                        id: 'sprint_' + Date.now(),
+                        name: `Bölüm ${nextNum} — Geliştirme Turu`,
+                        createdAt: new Date().toISOString()
+                    };
+                    await dbPut('sprints', newSprint);
+                    state.sprints.push(newSprint);
+                    state.activeSprintId = newSprint.id;
+                    localStorage.setItem('butterplay_active_sprint', newSprint.id);
+                    resetForm();
+                    await loadSprintData();
+                    showToast(`${newSprint.name} başlatıldı!`, 'success');
+                }
+            );
+        }
+
+        function renameCurrentSprint() {
+            const activeSprint = state.sprints.find(s => s.id === state.activeSprintId);
+            if (!activeSprint) return;
+
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = 'Bölüm Adını Düzenle';
+            document.getElementById('confirm-desc').innerHTML = `
+                <input type="text" id="rename-sprint-input" value="${escapeHtml(activeSprint.name)}" 
+                class="w-full mt-2 bg-studio-950 border border-studio-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+            `;
+            const btn = document.getElementById('confirm-action-btn');
+            btn.textContent = 'Kaydet';
+            btn.onclick = async () => {
+                const newName = document.getElementById('rename-sprint-input').value.trim();
+                if (newName) {
+                    activeSprint.name = newName;
+                    await dbPut('sprints', activeSprint);
+                    renderSprintHeader();
+                    showToast('Bölüm adı güncellendi.', 'success');
+                }
+                closeConfirmModal();
+            };
+            modal.classList.remove('hidden');
+            setTimeout(() => document.getElementById('rename-sprint-input')?.focus(), 50);
+        }
+
+        // --- GÖRSEL İŞLEME & SIKIŞTIRMA (CANVAS) ---
+        function setupPasteAndDragDrop() {
+            // Sayfa genelinde Ctrl+V yakalama
+            window.addEventListener('paste', (e) => {
+                const items = e.clipboardData?.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.indexOf('image') !== -1) {
+                        const file = items[i].getAsFile();
+                        processImageFile(file);
+                        e.preventDefault();
+                        break;
+                    }
+                }
+            });
+
+            // Sürükle & Bırak
+            const dropZone = document.getElementById('drop-zone');
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-emerald-500', 'bg-emerald-500/5');
+            });
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+            });
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    processImageFile(e.dataTransfer.files[0]);
+                }
+            });
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                processImageFile(file);
+            }
+        }
+
+        function processImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Lütfen geçerli bir görsel dosyası seçin.', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    // Maksimum 1280px genişlik ile hafif ve net JPEG sıkıştırma
+                    const MAX_WIDTH = 1280;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.82);
+                    setPreviewImage(compressedBase64);
+                    showToast('Ekran görüntüsü eklendi.', 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setPreviewImage(base64) {
+            state.currentImageBase64 = base64;
+            document.getElementById('preview-img').src = base64;
+            document.getElementById('upload-placeholder').classList.add('hidden');
+            document.getElementById('image-preview-box').classList.remove('hidden');
+        }
+
+        function clearImage() {
+            state.currentImageBase64 = null;
+            document.getElementById('preview-img').src = '';
+            document.getElementById('file-input').value = '';
+            document.getElementById('image-preview-box').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+        }
+
+        // --- FORM & KAYIT İŞLEMLERİ ---
+        function selectCategory(catKey) {
+            state.selectedCategory = catKey;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const key = btn.getAttribute('data-cat');
+                if (key === catKey) {
+                    btn.className = `cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${CATEGORIES[key].pillActive}`;
+                } else {
+                    btn.className = 'cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-studio-700 bg-studio-900 text-zinc-400 hover:text-zinc-200 transition flex items-center gap-1.5';
+                }
+            });
+        }
+
+        async function saveEntry() {
+            const noteText = document.getElementById('note-input').value.trim();
+            if (!noteText && !state.currentImageBase64) {
+                showToast('Lütfen en azından bir not yazın veya ekran görüntüsü ekleyin.', 'error');
+                return;
+            }
+
+            const entryObj = {
+                id: state.editingEntryId || ('entry_' + Date.now()),
+                sprintId: state.activeSprintId,
+                category: state.selectedCategory,
+                note: noteText,
+                image: state.currentImageBase64,
+                createdAt: state.editingEntryId 
+                    ? (state.entries.find(e => e.id === state.editingEntryId)?.createdAt || Date.now())
+                    : Date.now()
+            };
+
+            await dbPut('entries', entryObj);
+            const isEdit = Boolean(state.editingEntryId);
+            resetForm();
+            await loadSprintData();
+            showToast(isEdit ? 'Kayıt güncellendi.' : 'Test notu kaydedildi!', 'success');
+        }
+
+        function editEntry(id) {
+            const entry = state.entries.find(e => e.id === id);
+            if (!entry) return;
+
+            state.editingEntryId = id;
+            selectCategory(entry.category);
+            document.getElementById('note-input').value = entry.note || '';
+            if (entry.image) {
+                setPreviewImage(entry.image);
+            } else {
+                clearImage();
+            }
+
+            document.getElementById('form-mode-title').textContent = 'Kaydı Düzenliyorsun';
+            document.getElementById('form-mode-title').classList.replace('text-zinc-400', 'text-amber-400');
+            document.getElementById('save-btn-text').textContent = 'Güncelle';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('entry-form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteEntry(id) {
+            showConfirmModal(
+                'Kaydı Sil',
+                'Bu test kaydını ve varsa ekran görüntüsünü kalıcı olarak silmek istediğine emin misin?',
+                async () => {
+                    await dbDelete('entries', id);
+                    if (state.editingEntryId === id) resetForm();
+                    await loadSprintData();
+                    showToast('Kayıt silindi.');
+                }
+            );
+        }
+
+        function resetForm() {
+            state.editingEntryId = null;
+            document.getElementById('note-input').value = '';
+            clearImage();
+            selectCategory('bug');
+            document.getElementById('form-mode-title').textContent = 'Yeni Test Notu Ekle';
+            document.getElementById('form-mode-title').classList.replace('text-amber-400', 'text-zinc-400');
+            document.getElementById('save-btn-text').textContent = 'Kaydet';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        }
+
+        function filterEntries(filterType) {
+            state.currentFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === filterType) {
+                    btn.className = 'filter-btn text-[11px] px-2.5 py-1 rounded-md bg-studio-800 text-white font-medium';
+                } else {
+                    btn.className = 'filter-btn text-[11px] px-2.5 py-1 rounded-md text-zinc-400 hover:text-white';
+                }
+            });
+            renderEntries();
+        }
+
+        function renderEntries() {
+            const container = document.getElementById('entries-list');
+            const filtered = state.currentFilter === 'all' 
+                ? state.entries 
+                : state.entries.filter(e => e.category === state.currentFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="border border-dashed border-studio-800 rounded-2xl p-8 text-center">
+                        <p class="text-sm text-zinc-400 font-medium">Bu bölümde henüz kayıt bulunmuyor.</p>
+                        <p class="text-xs text-zinc-500 mt-1">Sol tarafta oyunu oynarken karşılaştığın hataları veya aklına gelen fikirleri yukarıdaki formdan ekleyebilirsin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map((entry, idx) => {
+                const cat = CATEGORIES[entry.category] || CATEGORIES.bug;
+                const timeStr = new Date(entry.createdAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+                const itemNumber = filtered.length - idx;
+
+                return `
+                    <article class="bg-studio-850 border border-studio-800 hover:border-studio-700 rounded-2xl p-4 transition group">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono text-zinc-500">#${itemNumber}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${cat.badgeClass}">
+                                    ${cat.label}
+                                </span>
+                                <span class="text-[11px] text-zinc-500 font-mono">${timeStr}</span>
+                            </div>
+                            <div class="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition">
+                                <button onclick="editEntry('${entry.id}')" class="p-1.5 rounded-lg hover:bg-studio-700 text-zinc-400 hover:text-white transition" title="Düzenle">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </button>
+                                <button onclick="deleteEntry('${entry.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition" title="Sil">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        ${entry.note ? `<p class="text-sm text-zinc-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(entry.note)}</p>` : ''}
+
+                        ${entry.image ? `
+                            <div class="mt-3">
+                                <img src="${entry.image}" onclick="openImageModal('${entry.image}')" alt="Ekran Görüntüsü" 
+                                    class="max-h-52 rounded-xl border border-studio-700/80 cursor-zoom-in hover:opacity-95 transition object-contain bg-black/40">
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // --- PDF RAPOR OLUŞTURMA & ANTIGRAVITY PROMPT DIŞA AKTARMA ---
+        function generatePDFReport() {
+            if (state.entries.length === 0) {
+                showToast('PDF oluşturmak için önce en az bir kayıt eklemelisin.', 'error');
+                return;
+            }
+
+            const activeSprint = state.sprints.find(s => s.id === state.activeSprintId);
+            const printArea = document.getElementById('print-area');
+            
+            // Kronolojik sıraya göre (eskiden yeniye) listele
+            const orderedEntries = [...state.entries].reverse();
+
+            const stats = {
+                bug: orderedEntries.filter(e => e.category === 'bug').length,
+                feature: orderedEntries.filter(e => e.category === 'feature').length,
+                ui: orderedEntries.filter(e => e.category === 'ui').length,
+                balance: orderedEntries.filter(e => e.category === 'balance').length,
+            };
+
+            printArea.innerHTML = `
+                <div style="border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <h1 style="font-size: 22px; font-weight: 700; margin: 0;">Butterplay — Geliştirme ve Test Raporu</h1>
+                        <span style="font-size: 12px; color: #4b5563;">${new Date().toLocaleDateString('tr-TR')}</span>
+                    </div>
+                    <p style="font-size: 14px; font-weight: 600; color: #374151; margin: 6px 0 0 0;">${escapeHtml(activeSprint.name)}</p>
+                    <div style="margin-top: 10px; font-size: 12px; color: #374151; display: flex; gap: 16px;">
+                        <span><strong>Toplam Kayıt:</strong> ${orderedEntries.length}</span>
+                        <span><strong>Hata/Bug:</strong> ${stats.bug}</span>
+                        <span><strong>Yeni Fikir:</strong> ${stats.feature}</span>
+                        <span><strong>UI/Görsel:</strong> ${stats.ui}</span>
+                        <span><strong>Mekanik/Denge:</strong> ${stats.balance}</span>
+                    </div>
+                </div>
+
+                <div>
+                    ${orderedEntries.map((entry, index) => {
+                        const cat = CATEGORIES[entry.category] || CATEGORIES.bug;
+                        const time = new Date(entry.createdAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+                        return `
+                            <div class="print-card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <div>
+                                        <span style="font-weight: 700; font-size: 13px; margin-right: 8px;">#${index + 1}</span>
+                                        <span class="print-badge" style="font-size: 11px; padding: 2px 8px; border-radius: 4px;">${cat.label}</span>
+                                    </div>
+                                    <span style="font-size: 11px; color: #6b7280;">${time}</span>
+                                </div>
+                                ${entry.note ? `<p style="font-size: 13px; line-height: 1.5; margin: 0; white-space: pre-wrap;">${escapeHtml(entry.note)}</p>` : ''}
+                                ${entry.image ? `<img src="${entry.image}" class="print-img" alt="Ekran Görüntüsü #${index + 1}">` : ''}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            // Görsellerin render edilmesi için kısa gecikme sonrası yazdır
+            setTimeout(() => {
+                window.print();
+            }, 250);
+        }
+
+        function copyAntigravityPrompt() {
+            if (state.entries.length === 0) {
+                showToast('Kopyalanacak kayıt bulunmuyor.', 'error');
+                return;
+            }
+
+            const activeSprint = state.sprints.find(s => s.id === state.activeSprintId);
+            const orderedEntries = [...state.entries].reverse();
+
+            let md = `# Butterplay Geliştirme & Hata Düzeltme İş Akışı (${activeSprint.name})\n`;
+            md += `Tarih: ${new Date().toLocaleDateString('tr-TR')}\n`;
+            md += `Hedef Uygulama: https://umudeus.github.io/Butterplay/\n\n`;
+            md += `Aşağıdaki maddeler oyun testi sırasında tespit edilmiştir. Lütfen her maddeyi öncelik sırasına göre analiz edip mevcut kod tabanına uygula:\n\n`;
+
+            orderedEntries.forEach((entry, idx) => {
+                const cat = CATEGORIES[entry.category] || CATEGORIES.bug;
+                md += `### ${idx + 1}. [${cat.label.toUpperCase()}]\n`;
+                md += `- **Not:** ${entry.note || '(Sadece ekran görüntüsü eklendi)'}\n`;
+                if (entry.image) {
+                    md += `- **Görsel Referans:** Rapor PDF'indeki #${idx + 1} numaralı ekran görüntüsüne bakınız.\n`;
+                }
+                md += `\n`;
+            });
+
+            // iFrame uyumlu pano kopyalama
+            const textarea = document.createElement('textarea');
+            textarea.value = md;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Antigravity teknik iş akışı panoya kopyalandı!', 'success');
+            } catch (err) {
+                showToast('Kopyalama başarısız oldu.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- YARDIMCI UI FONKSİYONLARI ---
+        function reloadGame() {
+            const iframe = document.getElementById('game-iframe');
+            iframe.src = iframe.src;
+            showToast('Oyun yeniden yükleniyor...');
+        }
+
+        function toggleMobileGameHeight() {
+            const wrapper = document.getElementById('iframe-wrapper');
+            const label = document.getElementById('mobile-height-label');
+            state.mobileGameCollapsed = !state.mobileGameCollapsed;
+            if (state.mobileGameCollapsed) {
+                wrapper.classList.remove('h-[54vh]', 'sm:h-[60vh]');
+                wrapper.classList.add('h-[24vh]');
+                label.textContent = 'Büyüt';
+            } else {
+                wrapper.classList.remove('h-[24vh]');
+                wrapper.classList.add('h-[54vh]', 'sm:h-[60vh]');
+                label.textContent = 'Küçült';
+            }
+        }
+
+        function openImageModal(src) {
+            document.getElementById('modal-img').src = src;
+            document.getElementById('image-modal').classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+        }
+
+        function showConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            const btn = document.getElementById('confirm-action-btn');
+            btn.textContent = 'Onayla';
+            btn.onclick = () => {
+                closeConfirmModal();
+                onConfirm();
+            };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/90 border-rose-500/50 text-rose-200',
+                info: 'bg-studio-850/95 border-studio-700 text-zinc-200'
+            };
+            toast.className = `px-4 py-2.5 rounded-xl border text-xs font-medium shadow-2xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Uygulamayı başlat
+        window.addEventListener('DOMContentLoaded', bootstrap);
+    </script>
+</body>
+</html>
